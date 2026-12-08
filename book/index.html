@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request a Roof Inspection | Agency Roofing Co.</title>
+<meta name="description" content="Request a roof inspection, repair or estimate from Agency Roofing Co., flat roof specialists in Albuquerque, New Mexico.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agency Roofing Co.">
+<meta property="og:title" content="Request a roof inspection · Agency Roofing Co.">
+<meta property="og:description" content="Tell us about your roof. Orlando will reach out to set a time.">
+<meta property="og:url" content="https://agencyroofingco.com/book/">
+<meta property="og:image" content="https://agencyroofingco.com/book/og-book.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAE4DA">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --stone:#EAE4DA; --ink:#1C1A18; --copper:#974930; --mid:#C97E78; --hl:#F0C8C2; --muted:#6B6560; --line:#D5CCBF; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { min-height:100dvh; background:var(--stone); color:var(--ink); font-family:Inter, system-ui, -apple-system, sans-serif; font-size:16px; line-height:1.45; }
+  .topo { position:absolute; top:0; right:0; width:min(70vw,520px); height:auto; pointer-events:none; opacity:.9; }
+  main { position:relative; max-width:560px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px)); }
+  .brand { display:block; width:210px; height:auto; margin:4px auto 10px; }
+  .label { font-family:'Bebas Neue', sans-serif; text-transform:uppercase; letter-spacing:.18em; font-size:15px; white-space:nowrap; color:var(--copper); text-align:center; }
+  h1 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(40px, 11vw, 58px); line-height:1.0; text-align:center; margin:10px 0 12px; }
+  h1 span { color:var(--copper); }
+  .lead { text-align:center; color:#3A3734; max-width:430px; margin:0 auto 22px; }
+  .card { background:#F6F2EC; border:1px solid var(--line); border-radius:14px; padding:20px 18px; box-shadow:0 1px 0 rgba(28,26,24,.04), 0 12px 28px -18px rgba(28,26,24,.35); }
+  fieldset { border:0; margin:0 0 18px; }
+  legend, .lbl { display:block; font-family:'Bebas Neue', sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:17px; color:var(--ink); margin-bottom:8px; }
+  .opt { color:var(--muted); font-family:Inter, sans-serif; text-transform:none; letter-spacing:0; font-size:13px; }
+  .row { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  .row.r3 { grid-template-columns:1.6fr 1fr; }
+  .field { margin-bottom:14px; }
+  input, select, textarea { width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #CFC5B8; border-radius:8px; padding:12px 13px; min-height:48px; -webkit-appearance:none; appearance:none; }
+  select { background-image:linear-gradient(45deg, transparent 50%, var(--copper) 50%), linear-gradient(135deg, var(--copper) 50%, transparent 50%); background-position:calc(100% - 19px) 21px, calc(100% - 14px) 21px; background-size:5px 5px; background-repeat:no-repeat; padding-right:36px; }
+  textarea { min-height:104px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--mid); outline-offset:1px; border-color:var(--mid); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { position:relative; }
+  .chip input { position:absolute; z-index:1; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+  .chip span { display:flex; align-items:center; justify-content:center; min-height:46px; padding:0 16px; border:1px solid #CFC5B8; border-radius:999px; background:#fff; font-weight:600; font-size:15px; }
+  .chip input:checked + span { background:var(--ink); color:var(--stone); border-color:var(--ink); }
+  .chip input:focus-visible + span { outline:2px solid var(--mid); outline-offset:2px; }
+  .kind .chip { flex:1 1 0; }
+  .kind .chip span { flex-direction:column; border-radius:10px; min-height:58px; line-height:1.15; }
+  .kind .chip small { font-weight:400; font-size:12px; opacity:.75; }
+  .err { display:none; color:#9B2D20; font-size:13px; margin-top:6px; }
+  .bad .err { display:block; }
+  .bad input, .bad select { border-color:#B4483A; }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; border:0; border-radius:10px; cursor:pointer; font-family:'Bebas Neue', sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:24px; text-decoration:none; }
+  .btn-main { background:var(--copper); color:var(--stone); box-shadow:5px 5px 0 var(--mid); margin-top:6px; }
+  .btn-main:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--mid); }
+  .btn-main[disabled] { opacity:.6; cursor:wait; }
+  .privacy { font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px; }
+  .formerr { display:none; background:#F7DCD6; color:#6E2418; border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .alt { margin-top:26px; text-align:center; }
+  .alt .lbl { color:var(--muted); font-size:15px; margin-bottom:10px; }
+  .alt .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn-ghost { background:var(--ink); color:var(--stone); font-size:20px; min-height:52px; }
+  .done { display:none; text-align:center; padding:12px 4px 4px; }
+  .done .check { width:64px; height:64px; margin:0 auto 12px; border-radius:50%; background:var(--ink); color:var(--hl); display:flex; align-items:center; justify-content:center; font-size:32px; }
+  .done h2 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; font-size:38px; line-height:1.05; margin-bottom:10px; }
+  .done p { color:#3A3734; margin:0 auto 18px; max-width:400px; }
+  .tag { font-family:Lora, Georgia, serif; font-style:italic; color:var(--muted); text-align:center; margin-top:30px; font-size:15px; }
+  .foot { text-align:center; font-size:12px; color:var(--muted); margin-top:6px; letter-spacing:.04em; }
+  @media (max-width:380px) { .row { grid-template-columns:1fr; } .kind .chip span { padding:0 8px; } }
+  @media (prefers-reduced-motion:no-preference) { .card { animation:rise .5s cubic-bezier(.22,1,.36,1) both; } @keyframes rise { from { opacity:0; transform:translateY(14px); } } }
+</style>
+</head>
+<body>
+<svg class="topo" viewBox="0 0 520 360" fill="none" stroke="#974930" stroke-opacity=".16" stroke-width="1.4" aria-hidden="true">
+  <path d="M520 20 C430 10 380 70 300 60 S160 0 80 30"/><path d="M520 50 C440 42 392 100 310 92 S170 36 96 64"/>
+  <path d="M520 82 C450 76 404 132 322 126 S182 72 116 100"/><path d="M520 116 C462 112 418 166 338 162 S200 112 140 136"/>
+  <path d="M520 152 C474 150 432 200 356 198 S222 154 168 174"/><path d="M520 190 C488 190 448 232 378 232 S250 196 204 212"/>
+</svg>
+<main>
+  <a href="/" aria-label="Agency Roofing Co. home"><img class="brand" src="lockup.png" alt="Agency Roofing Co. Built with agency. Driven by obligation."></a>
+  <div class="label">Flat roof specialists · Albuquerque, NM</div>
+  <h1>Request a<br><span>roof inspection.</span></h1>
+  <p class="lead">Tell me a little about your roof. I'll reach out to set a time that works for you. You'll talk to me, Orlando, not a call center.</p>
+
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="formerr" id="formerr" role="alert"></div>
+
+      <fieldset class="kind">
+        <legend>What do you need?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="kind" value="inspection" checked><span>Inspection<small>Take a look</small></span></label>
+          <label class="chip"><input type="radio" name="kind" value="repair"><span>Repair<small>Leak or damage</small></span></label>
+          <label class="chip"><input type="radio" name="kind" value="estimate"><span>Estimate<small>New roof or coating</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="lbl" for="service">Type of work <span class="opt">(optional)</span></label>
+        <select id="service" name="service">
+          <option value="">Not sure yet</option>
+          <option>Flat roof repair</option>
+          <option>Leak investigation</option>
+          <option>Roof coating / restoration</option>
+          <option>TPO roofing</option>
+          <option>Flat roof replacement</option>
+          <option>Roof inspection</option>
+          <option>Roof maintenance</option>
+          <option>Storm or wind damage</option>
+          <option>Skylight</option>
+          <option>Gutters</option>
+          <option>Attic venting</option>
+          <option>Something else</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field" id="w-first"><label class="lbl" for="first">First name</label><input id="first" name="first" autocomplete="given-name" autocapitalize="words" maxlength="60" required><div class="err">Please add your first name.</div></div>
+        <div class="field"><label class="lbl" for="last">Last name</label><input id="last" name="last" autocomplete="family-name" autocapitalize="words" maxlength="60"></div>
+      </div>
+      <div class="row">
+        <div class="field" id="w-phone"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><div class="err">A 10-digit phone number, please.</div></div>
+        <div class="field" id="w-email"><label class="lbl" for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120"><div class="err">That email doesn't look right.</div></div>
+      </div>
+      <div class="field" id="w-address"><label class="lbl" for="address">Property address</label><input id="address" name="address" autocomplete="street-address" maxlength="160" required><div class="err">Where's the roof? Street address, please.</div></div>
+      <div class="row r3">
+        <div class="field"><label class="lbl" for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="60" value="Albuquerque"></div>
+        <div class="field"><label class="lbl" for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></div>
+      </div>
+
+      <fieldset>
+        <legend>Best time to reach you</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="timing" value="Mornings"><span>Mornings</span></label>
+          <label class="chip"><input type="checkbox" name="timing" value="Afternoons"><span>Afternoons</span></label>
+          <label class="chip"><input type="checkbox" name="timing" value="Evenings"><span>Evenings</span></label>
+          <label class="chip"><input type="checkbox" name="timing" value="Saturdays"><span>Saturdays</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How should I reach you?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="contact" value="Call"><span>Call</span></label>
+          <label class="chip"><input type="radio" name="contact" value="Text" checked><span>Text</span></label>
+          <label class="chip"><input type="radio" name="contact" value="Email"><span>Email</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="lbl" for="notes">What's going on? <span class="opt">(optional)</span></label>
+        <textarea id="notes" name="notes" maxlength="1500" autocapitalize="sentences" placeholder="Where's the leak, how old is the roof, anything I should know..."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="heard">How did you find us? <span class="opt">(optional)</span></label>
+        <select id="heard" name="heard">
+          <option value="">Choose one</option>
+          <option>Google</option><option>Nextdoor</option><option>Instagram</option><option>Friend or neighbor</option><option>Letter in the mail</option><option>Saw the truck</option><option>Other</option>
+        </select>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <button class="btn btn-main" id="go" type="submit">Send my request →</button>
+      <p class="privacy">Your information goes only to Agency Roofing Co. It's never sold or shared.</p>
+    </form>
+
+    <div class="done" id="done" role="status" aria-live="polite">
+      <div class="check" aria-hidden="true">✓</div>
+      <h2>Got it, <span id="d-name">thank you</span>.</h2>
+      <p id="d-msg">I'll reach out soon to set a time.</p>
+      <a class="btn btn-ghost" href="tel:+15059001711">Call 505-900-1711</a>
+    </div>
+  </div>
+
+  <div class="alt" id="alt">
+    <div class="lbl">Rather talk now?</div>
+    <div class="two">
+      <a class="btn btn-ghost" href="tel:+15059001711">Call</a>
+      <a class="btn btn-ghost" href="sms:+15059001711">Text</a>
+    </div>
+  </div>
+
+  <p class="tag">Built with agency. Driven by obligation.</p>
+  <p class="foot">Agency Roofing Co. LLC · Albuquerque, New Mexico · 505-900-1711</p>
+</main>
+<script>
+(function () {
+  var SB_URL = 'https://xndcntpxhzfaqtmzcuje.supabase.co';
+  var SB_KEY = 'sb_publishable_KuUPSNQGagKSNL2_GDLbZw_eEPwlTWc';   // public by design: it can only call arc_book_submit
+  var opened = Date.now();
+  var f = document.getElementById('f'), go = document.getElementById('go'), ferr = document.getElementById('formerr');
+  var $ = function (id) { return document.getElementById(id); };
+  var val = function (id) { return ($(id).value || '').trim(); };
+  var checked = function (name) { return Array.prototype.filter.call(f.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); };
+
+  // Phone formats as they type: (505) 555-0100
+  $('phone').addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '');
+    if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    if (d.length === 10) this.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  });
+  ['first', 'phone', 'email', 'address'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $('w-' + id).classList.remove('bad'); });
+  });
+
+  function check() {
+    var bad = [];
+    if (!val('first')) bad.push('first');
+    var d = val('phone').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    if (d.length !== 10) bad.push('phone');
+    var em = val('email'); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) bad.push('email');
+    if (val('address').length < 3) bad.push('address');
+    ['first', 'phone', 'email', 'address'].forEach(function (id) { $('w-' + id).classList.toggle('bad', bad.indexOf(id) > -1); });
+    if (bad.length) { $(bad[0]).focus(); return false; }
+    return true;
+  }
+
+  function showErr(msg) { ferr.textContent = msg; ferr.style.display = 'block'; ferr.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ferr.style.display = 'none';
+    if (!check()) return;
+    var kind = checked('kind')[0] || 'inspection';
+    var body = { p: {
+      kind: kind, service: val('service'), first: val('first'), last: val('last'), phone: val('phone'), email: val('email'),
+      address: val('address'), city: val('city'), zip: val('zip'), timing: checked('timing').join(', '),
+      contact: checked('contact')[0] || '', notes: val('notes'), heard: val('heard'),
+      website: $('website').value, ms: Date.now() - opened, ua: navigator.userAgent.slice(0, 300)
+    } };
+    go.disabled = true; go.textContent = 'Sending…';
+    fetch(SB_URL + '/rest/v1/rpc/arc_book_submit', {
+      method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.ok) return done(body.p);
+        var why = res.j && res.j.why;
+        if (why === 'fast') { opened = Date.now() - 4000; return showErr('One moment, then tap Send again.'); }
+        if (why === 'busy') return showErr('We got a lot of requests from this connection. Please call or text 505-900-1711 instead.');
+        if (why === 'phone') { $('w-phone').classList.add('bad'); return showErr('Please check your phone number.'); }
+        if (why === 'email') { $('w-email').classList.add('bad'); return showErr('Please check your email address.'); }
+        if (why === 'address') { $('w-address').classList.add('bad'); return showErr('Please check the address.'); }
+        showErr('Something went wrong sending your request. Please call or text 505-900-1711.');
+      })
+      .catch(function () { showErr('No connection. Please try again, or call or text 505-900-1711.'); })
+      .then(function () { go.disabled = false; go.textContent = 'Send my request →'; });
+  });
+
+  function done(p) {
+    f.style.display = 'none';
+    $('alt').style.display = 'none';
+    $('d-name').textContent = p.first;
+    var how = p.contact === 'Email' && p.email ? 'email you at ' + p.email : p.contact === 'Call' ? 'call you at ' + p.phone : 'text you at ' + p.phone;
+    $('d-msg').textContent = 'Your ' + p.kind + ' request is in. I’ll ' + how + ' to set a time' + (p.timing ? ' (' + p.timing.toLowerCase() + ')' : '') + '. If it’s urgent, call me now.';
+    $('done').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+})();
+</script>
+</body>
+</html>
