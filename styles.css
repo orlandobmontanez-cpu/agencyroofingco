@@ -87,8 +87,9 @@ button { font: inherit; cursor: pointer; }
 }
 
 .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
-.nav-logo img { height: 44px; width: auto; transition: opacity 0.25s var(--ease); }
-.nav-logo:hover img { opacity: 0.82; }
+.nav-logo .nav-logo-svg { display: block; height: 56px; width: auto; transition: opacity 0.25s var(--ease); }
+.nav-logo:hover .nav-logo-svg { opacity: 0.85; }
+@media (max-width: 640px) { .nav-logo .nav-logo-svg { height: 50px; } }
 
 .nav-links {
   display: flex;
