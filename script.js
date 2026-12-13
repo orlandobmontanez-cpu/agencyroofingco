@@ -96,7 +96,7 @@
 
       var body = bodyLines.join('\n');
 
-      var mailto = 'mailto:agencyroofingco@gmail.com'
+      var mailto = 'mailto:orlando.montanez@agencyroofingco.com'
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);
 

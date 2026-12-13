@@ -33,59 +33,16 @@ When `agencyroofingco.com` is purchased, point it at the same repo via custom do
 
 ---
 
-## Updating the license number (when GB-98 issues)
+## Updating license numbers (as GB-2 / GB-98 issue)
 
-Two spots to update:
+All in `index.html`, Credentials section and footer:
 
-**1. Credentials section** — `index.html`, line ~285 area:
+1. Credentials grid: change `Exam passed · Issuance pending` (GB-2 License) and `In progress` (GB-98 License) to `License #XXXXXX`.
+2. Credentials body paragraph: replace "the license is pending issuance from the State" with the license number.
+3. Credentials note: replace with `NM GB-2 License #XXXXXX · Insured.`
+4. Footer fineprint: replace "Insured · NM GB-2 exam passed, license issuance pending." with `NM GB-2 License #XXXXXX · Insured.`
 
-```html
-<div class="cred-item">
-  <span class="cred-label">License Classification</span>
-  <span class="cred-value">GB-98 — In Progress</span>   ← change this
-</div>
-```
-
-Change to:
-
-```html
-<span class="cred-value">GB-98 · License #XXXXXX</span>
-```
-
-**2. Credentials note** — same section, just below the grid:
-
-```html
-<p class="credentials-note">
-  <em>License number will be posted here upon issuance...</em>
-</p>
-```
-
-Replace with:
-
-```html
-<p class="credentials-note">
-  <em>NM GB-98 General Building Contractor · License #XXXXXX ·
-  Insured and bonded.</em>
-</p>
-```
-
-**3. Footer fineprint** — at the bottom of `index.html`:
-
-```html
-<p class="footer-fineprint">
-  © 2026 Agency Roofing Co. LLC. All rights reserved.
-  Licensing in progress with the State of New Mexico — license number will be posted upon issuance.
-</p>
-```
-
-Replace with:
-
-```html
-<p class="footer-fineprint">
-  © 2026 Agency Roofing Co. LLC. All rights reserved.
-  NM GB-98 License #XXXXXX · Insured · Bonded.
-</p>
-```
+Only add "Bonded" once a contractor bond is actually in place.
 
 ---
 
