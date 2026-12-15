@@ -224,6 +224,18 @@
     return true;
   }
 
+  // ?ref=nextdoor (or google, instagram...) pre-picks "How did you find us?" so ad clicks are tracked
+  (function () {
+    try {
+      var ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
+      if (!ref) return;
+      var sel = $('heard');
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text.toLowerCase().indexOf(ref) === 0) { sel.selectedIndex = i; break; }
+      }
+    } catch (e) {}
+  })();
+
   function showErr(msg) { ferr.textContent = msg; ferr.style.display = 'block'; ferr.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 
   f.addEventListener('submit', function (e) {
