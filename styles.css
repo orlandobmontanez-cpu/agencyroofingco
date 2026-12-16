@@ -288,6 +288,13 @@ button { font: inherit; cursor: pointer; }
   animation: fadeUp 1s var(--ease) 0.4s both;
 }
 
+.hero-response {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: rgba(234, 228, 218, 0.7);
+}
+
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
