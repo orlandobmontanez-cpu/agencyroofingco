@@ -77,6 +77,22 @@
   @media (max-width:380px) { .row { grid-template-columns:1fr; } .kind .chip span { padding:0 8px; } }
   @media (prefers-reduced-motion:no-preference) { .card { animation:rise .5s cubic-bezier(.22,1,.36,1) both; } @keyframes rise { from { opacity:0; transform:translateY(14px); } } }
 </style>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XN20Q6J2CQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XN20Q6J2CQ');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var ev = h.indexOf('tel:') === 0 ? 'phone_call_click' : h.indexOf('sms:') === 0 ? 'text_click' :
+               h.indexOf('mailto:') === 0 ? 'email_click' : /(^|\/)book\/?$/.test(h.split('#')[0]) ? 'book_click' : '';
+      if (ev) gtag('event', ev, { link_text: (a.textContent || '').trim().slice(0, 60) });
+    });
+  </script>
 </head>
 <body>
 <svg class="topo" viewBox="0 0 520 360" fill="none" stroke="#974930" stroke-opacity=".16" stroke-width="1.4" aria-hidden="true">
@@ -269,6 +285,7 @@
   });
 
   function done(p) {
+    if (window.gtag) gtag('event', 'generate_lead', { form: 'book', request_type: p.kind });
     f.style.display = 'none';
     $('alt').style.display = 'none';
     $('d-name').textContent = p.first;

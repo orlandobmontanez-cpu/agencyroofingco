@@ -73,6 +73,22 @@
     "slogan": "Built with agency. Driven by obligation."
   }
   </script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XN20Q6J2CQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XN20Q6J2CQ');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var ev = h.indexOf('tel:') === 0 ? 'phone_call_click' : h.indexOf('sms:') === 0 ? 'text_click' :
+               h.indexOf('mailto:') === 0 ? 'email_click' : /(^|\/)book\/?$/.test(h.split('#')[0]) ? 'book_click' : '';
+      if (ev) gtag('event', ev, { link_text: (a.textContent || '').trim().slice(0, 60) });
+    });
+  </script>
 </head>
 <body>
 
