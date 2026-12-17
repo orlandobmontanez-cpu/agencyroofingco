@@ -4,6 +4,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: only light;
   --stone:     #EAE4DA;
   --stone-2:   #F4F0E8;
   --ink:       #1C1A18;
