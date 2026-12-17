@@ -1,6 +1,6 @@
 /* ============================================================
    AGENCY ROOFING CO. — Production Stylesheet
-   Built with agency. Driven by obligation.
+   Flat roof specialists · Albuquerque
    ============================================================ */
 
 :root {
@@ -15,8 +15,8 @@
   --muted:     #6b645c;
   --muted-light: #a8a094;
 
-  --f-display: 'Anton', 'Oswald', 'Bebas Neue', sans-serif;
-  --f-heading: 'Bebas Neue', 'Oswald', sans-serif;
+  --f-display: 'Anton', 'Oswald', sans-serif;
+  --f-heading: 'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif;
   --f-body:    'Inter', system-ui, -apple-system, sans-serif;
   --f-serif:   'Lora', Georgia, serif;
 

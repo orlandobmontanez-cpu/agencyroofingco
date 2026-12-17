@@ -1,7 +1,7 @@
 # Agency Roofing Co. — Website
 
 Single-page production site for **Agency Roofing Co. LLC** — Albuquerque, NM.
-Built with agency. Driven by obligation.
+Flat roof specialists · Albuquerque
 
 ## What's in this folder
 
@@ -51,8 +51,8 @@ Only add "Bonded" once a contractor bond is actually in place.
 - **Shield never appears alone.** Every shield placement is paired with the AGENCY wordmark.
 - **Shield never touches AGENCY.** Nav: 25px horizontal clear space. Footer: 131px vertical (vs. 41px required).
 - **Palette is locked**: Stone `#EAE4DA` · Ink `#1C1A18` · Copper `#974930` · Mid `#C97E78` · Highlight `#F0C8C2`
-- **Type lockup**: Anton for AGENCY · Bebas Neue letter-spaced copper for ROOFING CO. · Lora italic gray for tagline
-- **Tagline**: "Built with agency. Driven by obligation." — appears in hero, contact section, and footer
+- **Type lockup**: Anton for AGENCY · Helvetica (Arial) letter-spaced copper for ROOFING CO. · Lora italic gray for tagline
+- **Tagline**: "flat roof specialists · albuquerque" (Lora Italic), part of the locked lockup. Logo files are generated from AgencyRoofing_Logo_MASTER.svg (locked May 4 2026); ROOFING CO. and small labels are Helvetica, never Bebas Neue.
 
 ---
 
