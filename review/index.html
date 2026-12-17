@@ -54,8 +54,20 @@
       var ev = h.indexOf('tel:') === 0 ? 'phone_call_click' : h.indexOf('sms:') === 0 ? 'text_click' :
                h.indexOf('mailto:') === 0 ? 'email_click' : /(^|\/)book\/?$/.test(h.split('#')[0]) ? 'book_click' : '';
       if (ev) gtag('event', ev, { link_text: (a.textContent || '').trim().slice(0, 60) });
+      if (ev && ev !== 'book_click' && window.fbq) fbq('track', 'Contact', { method: ev.replace('_click', '') });
     });
   </script>
+  <!-- Meta Pixel (ad tracking for geofenced Facebook/Instagram ads) -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2229294637939399');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2229294637939399&amp;ev=PageView&amp;noscript=1"></noscript>
 </head>
 <body>
 <main>
