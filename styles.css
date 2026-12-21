@@ -1060,3 +1060,27 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 @media (max-width: 480px) {
   .cta-row .btn { width: 100%; }
 }
+
+/* ============================================================
+   CALL / TEXT BAR (phones and small tablets)
+   ============================================================ */
+.call-bar { display: none; }
+@media (max-width: 880px) {
+  .footer { border-bottom: calc(73px + env(safe-area-inset-bottom, 0px)) solid var(--ink); }
+  .call-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: grid; grid-template-columns: 2.2fr 1fr; gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--stone);
+    border-top: 1px solid rgba(28, 26, 24, 0.14);
+  }
+  .call-bar a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 52px; border-radius: 2px;
+    font-family: var(--f-heading); font-size: 16px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--stone); white-space: nowrap;
+  }
+  .call-bar-call { background: var(--copper); }
+  .call-bar-text { background: var(--ink); }
+}
+@media print { .call-bar { display: none; } }

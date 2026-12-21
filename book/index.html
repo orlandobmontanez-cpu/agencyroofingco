@@ -37,28 +37,15 @@
   h1 span { color:var(--copper); }
   .lead { text-align:center; color:#3A3734; max-width:430px; margin:0 auto 22px; }
   .card { background:#F6F2EC; border:1px solid var(--line); border-radius:14px; padding:20px 18px; box-shadow:0 1px 0 rgba(28,26,24,.04), 0 12px 28px -18px rgba(28,26,24,.35); }
-  fieldset { border:0; margin:0 0 18px; }
-  legend, .lbl { display:block; font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+  .lbl { display:block; font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px; }
   .opt { color:var(--muted); font-family:Inter, sans-serif; text-transform:none; letter-spacing:0; font-size:13px; }
-  .row { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
-  .row.r3 { grid-template-columns:1.6fr 1fr; }
   .field { margin-bottom:14px; }
-  input, select, textarea { width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #CFC5B8; border-radius:8px; padding:12px 13px; min-height:48px; -webkit-appearance:none; appearance:none; }
-  select { background-image:linear-gradient(45deg, transparent 50%, var(--copper) 50%), linear-gradient(135deg, var(--copper) 50%, transparent 50%); background-position:calc(100% - 19px) 21px, calc(100% - 14px) 21px; background-size:5px 5px; background-repeat:no-repeat; padding-right:36px; }
+  input, textarea { width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid #CFC5B8; border-radius:8px; padding:12px 13px; min-height:48px; -webkit-appearance:none; appearance:none; }
   textarea { min-height:104px; resize:vertical; }
-  input:focus, select:focus, textarea:focus { outline:2px solid var(--mid); outline-offset:1px; border-color:var(--mid); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { position:relative; }
-  .chip input { position:absolute; z-index:1; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
-  .chip span { display:flex; align-items:center; justify-content:center; min-height:46px; padding:0 16px; border:1px solid #CFC5B8; border-radius:999px; background:#fff; font-weight:600; font-size:15px; }
-  .chip input:checked + span { background:var(--ink); color:var(--stone); border-color:var(--ink); }
-  .chip input:focus-visible + span { outline:2px solid var(--mid); outline-offset:2px; }
-  .kind .chip { flex:1 1 0; }
-  .kind .chip span { flex-direction:column; border-radius:10px; min-height:58px; line-height:1.15; }
-  .kind .chip small { font-weight:400; font-size:12px; opacity:.75; }
+  input:focus, textarea:focus { outline:2px solid var(--mid); outline-offset:1px; border-color:var(--mid); }
   .err { display:none; color:#9B2D20; font-size:13px; margin-top:6px; }
   .bad .err { display:block; }
-  .bad input, .bad select { border-color:#B4483A; }
+  .bad input { border-color:#B4483A; }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; border:0; border-radius:10px; cursor:pointer; font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:17px; font-weight:700; text-decoration:none; }
   .btn-main { background:var(--copper); color:var(--stone); box-shadow:5px 5px 0 var(--mid); margin-top:6px; }
@@ -66,8 +53,8 @@
   .btn-main[disabled] { opacity:.6; cursor:wait; }
   .privacy { font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px; }
   .formerr { display:none; background:#F7DCD6; color:#6E2418; border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
-  .alt { margin-top:26px; text-align:center; }
-  .alt .lbl { color:var(--muted); font-size:12px; margin-bottom:10px; }
+  .alt { margin:0 0 20px; text-align:center; }
+  .alt .lbl { color:var(--muted); font-size:12px; margin:12px 0 0; }
   .alt .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .btn-ghost { background:var(--ink); color:var(--stone); font-size:15px; min-height:52px; }
   .done { display:none; text-align:center; padding:12px 4px 4px; }
@@ -76,7 +63,14 @@
   .done p { color:#3A3734; margin:0 auto 18px; max-width:400px; }
   .tag { font-family:Lora, Georgia, serif; font-style:italic; color:var(--muted); text-align:center; margin-top:30px; font-size:15px; }
   .foot { text-align:center; font-size:12px; color:var(--muted); margin-top:6px; letter-spacing:.04em; }
-  @media (max-width:380px) { .row { grid-template-columns:1fr; } .kind .chip span { padding:0 8px; } }
+  .call-bar { display:none; }
+  @media (max-width:880px) {
+    .call-bar.show { position:fixed; left:0; right:0; bottom:0; z-index:90; display:grid; grid-template-columns:2.2fr 1fr; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); background:var(--stone); border-top:1px solid var(--line); }
+    .call-bar a { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:10px; color:var(--stone); font-weight:700; text-decoration:none; white-space:nowrap; }
+    .call-bar-call { background:var(--copper); }
+    .call-bar-text { background:var(--ink); }
+    main { padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
+  }
   @media (prefers-reduced-motion:no-preference) { .card { animation:rise .5s cubic-bezier(.22,1,.36,1) both; } @keyframes rise { from { opacity:0; transform:translateY(14px); } } }
 </style>
   <!-- Google Analytics -->
@@ -119,82 +113,23 @@
   <h1>Request a<br><span>roof inspection.</span></h1>
   <p class="lead">Tell me a little about your roof. I'll reach out to set a time that works for you. You'll talk to me, Orlando, not a call center.</p>
 
+  <div class="alt" id="alt">
+    <div class="two">
+      <a class="btn btn-ghost" href="tel:+15059001711">Call</a>
+      <a class="btn btn-ghost" href="sms:+15059001711">Text</a>
+    </div>
+    <div class="lbl">505-900-1711, or send me a note</div>
+  </div>
+
   <div class="card">
     <form id="f" novalidate>
       <div class="formerr" id="formerr" role="alert"></div>
 
-      <fieldset class="kind">
-        <legend>What do you need?</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="kind" value="inspection" checked><span>Inspection<small>Take a look</small></span></label>
-          <label class="chip"><input type="radio" name="kind" value="repair"><span>Repair<small>Leak or damage</small></span></label>
-          <label class="chip"><input type="radio" name="kind" value="estimate"><span>Estimate<small>New roof or coating</small></span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label class="lbl" for="service">Type of work <span class="opt">(optional)</span></label>
-        <select id="service" name="service">
-          <option value="">Not sure yet</option>
-          <option>Flat roof repair</option>
-          <option>Leak investigation</option>
-          <option>Roof coating / restoration</option>
-          <option>TPO roofing</option>
-          <option>Flat roof replacement</option>
-          <option>Roof inspection</option>
-          <option>Roof maintenance</option>
-          <option>Storm or wind damage</option>
-          <option>Skylight</option>
-          <option>Gutters</option>
-          <option>Attic venting</option>
-          <option>Something else</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <div class="field" id="w-first"><label class="lbl" for="first">First name</label><input id="first" name="first" autocomplete="given-name" autocapitalize="words" maxlength="60" required><div class="err">Please add your first name.</div></div>
-        <div class="field"><label class="lbl" for="last">Last name</label><input id="last" name="last" autocomplete="family-name" autocapitalize="words" maxlength="60"></div>
-      </div>
-      <div class="row">
-        <div class="field" id="w-phone"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><div class="err">A 10-digit phone number, please.</div></div>
-        <div class="field" id="w-email"><label class="lbl" for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120"><div class="err">That email doesn't look right.</div></div>
-      </div>
-      <div class="field" id="w-address"><label class="lbl" for="address">Property address</label><input id="address" name="address" autocomplete="street-address" maxlength="160" required><div class="err">Where's the roof? Street address, please.</div></div>
-      <div class="row r3">
-        <div class="field"><label class="lbl" for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="60" value="Albuquerque"></div>
-        <div class="field"><label class="lbl" for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"></div>
-      </div>
-
-      <fieldset>
-        <legend>Best time to reach you</legend>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="timing" value="Mornings"><span>Mornings</span></label>
-          <label class="chip"><input type="checkbox" name="timing" value="Afternoons"><span>Afternoons</span></label>
-          <label class="chip"><input type="checkbox" name="timing" value="Evenings"><span>Evenings</span></label>
-          <label class="chip"><input type="checkbox" name="timing" value="Saturdays"><span>Saturdays</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>How should I reach you?</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="contact" value="Call"><span>Call</span></label>
-          <label class="chip"><input type="radio" name="contact" value="Text" checked><span>Text</span></label>
-          <label class="chip"><input type="radio" name="contact" value="Email"><span>Email</span></label>
-        </div>
-      </fieldset>
-
+      <div class="field" id="w-name"><label class="lbl" for="name">Name</label><input id="name" name="name" autocomplete="name" autocapitalize="words" maxlength="60" required><div class="err">Please add your name.</div></div>
+      <div class="field" id="w-phone"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><div class="err">A 10-digit phone number, please.</div></div>
       <div class="field">
         <label class="lbl" for="notes">What's going on? <span class="opt">(optional)</span></label>
         <textarea id="notes" name="notes" maxlength="1500" autocapitalize="sentences" placeholder="Where's the leak, how old is the roof, anything I should know..."></textarea>
-      </div>
-
-      <div class="field">
-        <label class="lbl" for="heard">How did you find us? <span class="opt">(optional)</span></label>
-        <select id="heard" name="heard">
-          <option value="">Choose one</option>
-          <option>Google</option><option>Nextdoor</option><option>Instagram</option><option>Friend or neighbor</option><option>Letter in the mail</option><option>Saw the truck</option><option>Other</option>
-        </select>
       </div>
 
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -211,17 +146,13 @@
     </div>
   </div>
 
-  <div class="alt" id="alt">
-    <div class="lbl">Rather talk now?</div>
-    <div class="two">
-      <a class="btn btn-ghost" href="tel:+15059001711">Call</a>
-      <a class="btn btn-ghost" href="sms:+15059001711">Text</a>
-    </div>
-  </div>
-
   <p class="tag">Built with agency. Driven by obligation.</p>
   <p class="foot">Agency Roofing Co. LLC · Albuquerque, New Mexico · 505-900-1711</p>
 </main>
+<nav class="call-bar" id="callBar" aria-label="Call or text Orlando">
+  <a href="tel:+15059001711" class="call-bar-call">Call 505-900-1711</a>
+  <a href="sms:+15059001711" class="call-bar-text">Text</a>
+</nav>
 <script>
 (function () {
   var SB_URL = 'https://xndcntpxhzfaqtmzcuje.supabase.co';
@@ -230,7 +161,6 @@
   var f = document.getElementById('f'), go = document.getElementById('go'), ferr = document.getElementById('formerr');
   var $ = function (id) { return document.getElementById(id); };
   var val = function (id) { return ($(id).value || '').trim(); };
-  var checked = function (name) { return Array.prototype.filter.call(f.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); };
 
   // Phone formats as they type: (505) 555-0100
   $('phone').addEventListener('input', function () {
@@ -238,33 +168,35 @@
     if (d.length === 11 && d[0] === '1') d = d.slice(1);
     if (d.length === 10) this.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
   });
-  ['first', 'phone', 'email', 'address'].forEach(function (id) {
+  ['name', 'phone'].forEach(function (id) {
     $(id).addEventListener('input', function () { $('w-' + id).classList.remove('bad'); });
   });
 
   function check() {
     var bad = [];
-    if (!val('first')) bad.push('first');
+    if (!val('name')) bad.push('name');
     var d = val('phone').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
     if (d.length !== 10) bad.push('phone');
-    var em = val('email'); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) bad.push('email');
-    if (val('address').length < 3) bad.push('address');
-    ['first', 'phone', 'email', 'address'].forEach(function (id) { $('w-' + id).classList.toggle('bad', bad.indexOf(id) > -1); });
+    ['name', 'phone'].forEach(function (id) { $('w-' + id).classList.toggle('bad', bad.indexOf(id) > -1); });
     if (bad.length) { $(bad[0]).focus(); return false; }
     return true;
   }
 
-  // ?ref=nextdoor (or google, instagram...) pre-picks "How did you find us?" so ad clicks are tracked
-  (function () {
+  // /book/?ref=nextdoor (or google, instagram...) records which ad or link the request came from
+  var heard = (function () {
     try {
-      var ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
-      if (!ref) return;
-      var sel = $('heard');
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].text.toLowerCase().indexOf(ref) === 0) { sel.selectedIndex = i; break; }
-      }
-    } catch (e) {}
+      var ref = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
+      var known = ['Google', 'Nextdoor', 'Instagram', 'Friend or neighbor', 'Letter in the mail', 'Saw the truck'];
+      return ref ? known.filter(function (k) { return k.toLowerCase().indexOf(ref) === 0; })[0] || '' : '';
+    } catch (e) { return ''; }
   })();
+
+  // Keep Call / Text on screen once the buttons above the form scroll away
+  var bar = $('callBar'), io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (es) { bar.classList.toggle('show', !es[es.length - 1].isIntersecting); });
+    io.observe($('alt'));
+  } else bar.classList.add('show');
 
   function showErr(msg) { ferr.textContent = msg; ferr.style.display = 'block'; ferr.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 
@@ -272,11 +204,11 @@
     e.preventDefault();
     ferr.style.display = 'none';
     if (!check()) return;
-    var kind = checked('kind')[0] || 'inspection';
+    var name = val('name').split(/\s+/);
     var body = { p: {
-      kind: kind, service: val('service'), first: val('first'), last: val('last'), phone: val('phone'), email: val('email'),
-      address: val('address'), city: val('city'), zip: val('zip'), timing: checked('timing').join(', '),
-      contact: checked('contact')[0] || '', notes: val('notes'), heard: val('heard'),
+      kind: 'inspection', first: name[0], last: name.slice(1).join(' '), phone: val('phone'),
+      address: 'Not given yet',   // the form no longer asks, but arc_book_submit requires one
+      notes: val('notes'), heard: heard,
       website: $('website').value, ms: Date.now() - opened, ua: navigator.userAgent.slice(0, 300)
     } };
     go.disabled = true; go.textContent = 'Sending…';
@@ -289,8 +221,6 @@
         if (why === 'fast') { opened = Date.now() - 4000; return showErr('One moment, then tap Send again.'); }
         if (why === 'busy') return showErr('We got a lot of requests from this connection. Please call or text 505-900-1711 instead.');
         if (why === 'phone') { $('w-phone').classList.add('bad'); return showErr('Please check your phone number.'); }
-        if (why === 'email') { $('w-email').classList.add('bad'); return showErr('Please check your email address.'); }
-        if (why === 'address') { $('w-address').classList.add('bad'); return showErr('Please check the address.'); }
         showErr('Something went wrong sending your request. Please call or text 505-900-1711.');
       })
       .catch(function () { showErr('No connection. Please try again, or call or text 505-900-1711.'); })
@@ -302,9 +232,10 @@
     if (window.fbq) fbq('track', 'Lead', { content_name: p.kind });
     f.style.display = 'none';
     $('alt').style.display = 'none';
+    if (io) io.disconnect();
+    bar.classList.remove('show');
     $('d-name').textContent = p.first;
-    var how = p.contact === 'Email' && p.email ? 'email you at ' + p.email : p.contact === 'Call' ? 'call you at ' + p.phone : 'text you at ' + p.phone;
-    $('d-msg').textContent = 'Your ' + p.kind + ' request is in. I’ll ' + how + ' to set a time' + (p.timing ? ' (' + p.timing.toLowerCase() + ')' : '') + '. If it’s urgent, call me now.';
+    $('d-msg').textContent = 'Your request is in. I’ll call or text you at ' + p.phone + ' to set a time. If it’s urgent, call me now.';
     $('done').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
