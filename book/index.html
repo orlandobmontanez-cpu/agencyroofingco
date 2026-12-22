@@ -115,10 +115,10 @@
 
   <div class="alt" id="alt">
     <div class="two">
-      <a class="btn btn-ghost" href="tel:+15059001711">Call</a>
-      <a class="btn btn-ghost" href="sms:+15059001711">Text</a>
+      <a class="btn btn-ghost" href="tel:+15052738880">Call</a>
+      <a class="btn btn-ghost" href="sms:+15052738880">Text</a>
     </div>
-    <div class="lbl">505-900-1711, or send me a note</div>
+    <div class="lbl">505-273-8880, or send me a note</div>
   </div>
 
   <div class="card">
@@ -142,16 +142,16 @@
       <div class="check" aria-hidden="true">✓</div>
       <h2>Got it, <span id="d-name">thank you</span>.</h2>
       <p id="d-msg">I'll reach out soon to set a time.</p>
-      <a class="btn btn-ghost" href="tel:+15059001711">Call 505-900-1711</a>
+      <a class="btn btn-ghost" href="tel:+15052738880">Call 505-273-8880</a>
     </div>
   </div>
 
   <p class="tag">Built with agency. Driven by obligation.</p>
-  <p class="foot">Agency Roofing Co. LLC · Albuquerque, New Mexico · 505-900-1711</p>
+  <p class="foot">Agency Roofing Co. LLC · Albuquerque, New Mexico · 505-273-8880</p>
 </main>
 <nav class="call-bar" id="callBar" aria-label="Call or text Orlando">
-  <a href="tel:+15059001711" class="call-bar-call">Call 505-900-1711</a>
-  <a href="sms:+15059001711" class="call-bar-text">Text</a>
+  <a href="tel:+15052738880" class="call-bar-call">Call 505-273-8880</a>
+  <a href="sms:+15052738880" class="call-bar-text">Text</a>
 </nav>
 <script>
 (function () {
@@ -219,11 +219,11 @@
         if (res.ok && res.j && res.j.ok) return done(body.p);
         var why = res.j && res.j.why;
         if (why === 'fast') { opened = Date.now() - 4000; return showErr('One moment, then tap Send again.'); }
-        if (why === 'busy') return showErr('We got a lot of requests from this connection. Please call or text 505-900-1711 instead.');
+        if (why === 'busy') return showErr('We got a lot of requests from this connection. Please call or text 505-273-8880 instead.');
         if (why === 'phone') { $('w-phone').classList.add('bad'); return showErr('Please check your phone number.'); }
-        showErr('Something went wrong sending your request. Please call or text 505-900-1711.');
+        showErr('Something went wrong sending your request. Please call or text 505-273-8880.');
       })
-      .catch(function () { showErr('No connection. Please try again, or call or text 505-900-1711.'); })
+      .catch(function () { showErr('No connection. Please try again, or call or text 505-273-8880.'); })
       .then(function () { go.disabled = false; go.textContent = 'Send my request →'; });
   });
 
