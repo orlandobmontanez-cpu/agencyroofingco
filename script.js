@@ -104,4 +104,97 @@
     });
   }
 
+  /* ------------ Before / after slider ------------ */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var compare = document.getElementById('compare');
+  if (compare) {
+    var range = compare.querySelector('input');
+    var touched = false;
+    var setPos = function (v) { compare.style.setProperty('--pos', v + '%'); };
+    range.addEventListener('input', function () { touched = true; setPos(range.value); });
+    range.addEventListener('pointerdown', function () { touched = true; });
+
+    /* First time it's on screen, wipe from "before" to the middle so people see it moves */
+    if (!reduce && 'IntersectionObserver' in window) {
+      setPos(96);
+      var cio = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        cio.disconnect();
+        var t0 = null;
+        requestAnimationFrame(function step(t) {
+          if (touched) return;
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / 1500);
+          setPos(96 - 46 * (1 - Math.pow(1 - k, 4)));
+          if (k < 1) requestAnimationFrame(step);
+        });
+      }, { threshold: 0.45 });
+      cio.observe(compare);
+    }
+  }
+
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  /* ------------ Reveal on scroll ------------ */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('is-in');
+      /* Drop the classes afterwards so hover effects keep their own timing */
+      setTimeout(function () { e.target.classList.remove('reveal', 'reveal-title', 'is-in'); e.target.style.removeProperty('--d'); }, 1600);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  var fold = window.innerHeight;
+  var targets = '.section-title, .credentials-title, .owner-title, .section-lede, .service-list li, .service-card, ' +
+    '.why-card, .owner-frame, .compare, .work-shots figure, .review, .process-item, .cred-item, .faq-item, .quote-block, .contact-form';
+  Array.prototype.forEach.call(document.querySelectorAll(targets), function (el) {
+    if (el.getBoundingClientRect().top < fold) return;
+    var isTitle = /title/.test(el.className);
+    /* Side-by-side items follow each other in; stacked lists don't need a delay */
+    if (/service-card|why-card|review|cred-item/.test(el.className)) {
+      var n = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', (n % 3) * 0.09 + 's');
+    }
+    el.classList.add('reveal');
+    if (isTitle) el.classList.add('reveal-title');
+    io.observe(el);
+  });
+
+  /* ------------ Scroll-linked: roof layers close up, process line fills ------------ */
+  var roof = document.getElementById('roofLayers');
+  var steps = document.querySelector('.process-list');
+  var items = steps ? steps.querySelectorAll('.process-item') : [];
+  var queued = false;
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var draw = function () {
+    queued = false;
+    var vh = window.innerHeight;
+    if (roof) {
+      var r = roof.getBoundingClientRect();
+      if (r.bottom > -50) {
+        /* 0 while the roof is in full view, 1 as it leaves the top */
+        var start = Math.min(r.top + window.scrollY, vh * 0.35);
+        var p = clamp((start - r.top) / (r.height * 0.75));
+        roof.style.setProperty('--gap', (26 * (1 - p)).toFixed(2));
+        roof.style.setProperty('--labels', clamp(1 - p * 1.8).toFixed(2));
+      }
+    }
+    if (steps) {
+      var s = steps.getBoundingClientRect();
+      var mark = vh * 0.62;
+      steps.style.setProperty('--p', clamp((mark - s.top) / s.height).toFixed(4));
+      Array.prototype.forEach.call(items, function (it) {
+        it.classList.toggle('is-ahead', it.getBoundingClientRect().top + 30 > mark);
+      });
+    }
+  };
+  if (roof || steps) {
+    var ask = function () { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    draw();
+  }
+
 })();

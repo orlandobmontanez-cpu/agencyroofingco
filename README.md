@@ -57,6 +57,16 @@ Only add "Bonded" once a contractor bond is actually in place.
 
 ---
 
+## Motion
+
+All motion lives in `styles.css` and `script.js` (no libraries) and switches off with Reduce Motion.
+
+- Hero roof cutaway: layers drop in on load and close up as you scroll.
+- Before/after slider: photos are in `assets/work/`. Swap `vent-before.jpg` and `vent-after.jpg` (same size as each other) to feature another job.
+- After editing `styles.css` or `script.js`, raise the `?v=` number on every page so visitors get the new file.
+
+---
+
 ## How the contact form works (no backend)
 
 The form composes a prefilled email and hands it to the user's mail client via `mailto:`. No server, no Formspree subscription, no spam-bait endpoint. If the user's mail client fails, there's a visible fallback link below the submit button with the direct phone and email.
