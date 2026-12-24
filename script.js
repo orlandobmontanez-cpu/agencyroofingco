@@ -30,7 +30,7 @@
     topo.setAttribute('aria-hidden', 'true');
     topo.innerHTML = '<i class="t-shade"></i><i class="t-metal"></i><i class="t-edge"></i><i class="t-sun"></i>';
     /* Glints sit on the lines: x from the right edge, y from the top */
-    var glints = [[61, 24], [74, 58], [121, 20], [137, 52], [177, 26]].map(function (g) {
+    var glints = [[9.2, 62.2], [82.6, 14.6], [94.4, 48.0], [131.1, 19.8], [156.4, 42.7]].map(function (g) {
       var b = document.createElement('b');
       b.style.right = g[0] - 15 + 'px'; b.style.top = g[1] + 'px';
       topo.appendChild(b);
