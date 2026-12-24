@@ -51,6 +51,7 @@
   .btn-main { background:var(--copper); color:var(--stone); box-shadow:5px 5px 0 var(--mid); margin-top:6px; }
   .btn-main:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--mid); }
   .btn-main[disabled] { opacity:.6; cursor:wait; }
+  .photos { margin: 10px 0 0; font-size: 14px; line-height: 1.6; } .photos a { color: inherit; text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 3px; overflow-wrap: anywhere; }
   .privacy { font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px; }
   .formerr { display:none; background:#F7DCD6; color:#6E2418; border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
   .alt { margin:0 0 20px; text-align:center; }
@@ -126,10 +127,11 @@
       <div class="formerr" id="formerr" role="alert"></div>
 
       <div class="field" id="w-name"><label class="lbl" for="name">Name</label><input id="name" name="name" autocomplete="name" autocapitalize="words" maxlength="60" required><div class="err">Please add your name.</div></div>
-      <div class="field" id="w-phone"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><div class="err">A 10-digit phone number, please.</div></div>
+      <div class="field" id="w-phone"><label class="lbl" for="phone">Phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><div class="err" id="e-phone">A 10-digit phone number, please.</div></div>
       <div class="field">
         <label class="lbl" for="notes">What's going on? <span class="opt">(optional)</span></label>
         <textarea id="notes" name="notes" maxlength="1500" autocapitalize="sentences" placeholder="Where's the leak, how old is the roof, anything I should know..."></textarea>
+        <p class="photos">Have photos? Text them to <a href="sms:+15052738880">505-273-8880</a> or email <a href="mailto:orlando.montanez@agencyroofingco.com">orlando.montanez@agencyroofingco.com</a>.</p>
       </div>
 
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -162,10 +164,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var val = function (id) { return ($(id).value || '').trim(); };
 
+  // A leading 1 is the country code: no US area code starts with 1. Dropping it only at 11 digits
+  // let "1 505 201 712" (one digit short) pass as "(150) 520-1712".
+  function digits(v) { return v.replace(/\D/g, '').replace(/^1/, ''); }
+
   // Phone formats as they type: (505) 555-0100
   $('phone').addEventListener('input', function () {
-    var d = this.value.replace(/\D/g, '');
-    if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    var d = digits(this.value);
     if (d.length === 10) this.value = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
   });
   ['name', 'phone'].forEach(function (id) {
@@ -175,8 +180,14 @@
   function check() {
     var bad = [];
     if (!val('name')) bad.push('name');
-    var d = val('phone').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
-    if (d.length !== 10) bad.push('phone');
+    var d = digits(val('phone'));
+    if (!/^[2-9]\d{2}[2-9]\d{6}$/.test(d)) {
+      bad.push('phone');
+      $('e-phone').textContent = !d ? 'Please add your phone number.'
+        : d.length === 9 ? 'This number looks one digit short. Please check it.'
+        : d.length === 10 ? 'That doesn’t look like a US phone number. Please check it.'
+        : 'A 10-digit phone number, please.';
+    }
     ['name', 'phone'].forEach(function (id) { $('w-' + id).classList.toggle('bad', bad.indexOf(id) > -1); });
     if (bad.length) { $(bad[0]).focus(); return false; }
     return true;

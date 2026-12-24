@@ -135,6 +135,29 @@
 
   if (reduce || !('IntersectionObserver' in window)) return;
 
+  /* ------------ Roof install: starts when the drawing is on screen, can be replayed ------------ */
+  var heroRoof = document.getElementById('heroRoof');
+  var replay = document.getElementById('roofReplay');
+  if (heroRoof && replay) {
+    var ready = null;
+    var play = function () {
+      heroRoof.classList.add('is-reset');
+      heroRoof.getBoundingClientRect();
+      heroRoof.classList.remove('is-reset', 'is-waiting');
+      replay.hidden = true;
+      clearTimeout(ready);
+      ready = setTimeout(function () { replay.hidden = false; }, 9800);
+    };
+    heroRoof.classList.add('is-waiting');
+    var rio = new IntersectionObserver(function (es) {
+      if (!es[es.length - 1].isIntersecting) return;
+      rio.disconnect();
+      play();
+    }, { threshold: 0.35 });
+    rio.observe(document.getElementById('roofLayers'));
+    replay.addEventListener('click', play);
+  }
+
   /* ------------ Reveal on scroll ------------ */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -175,7 +198,7 @@
       var r = roof.getBoundingClientRect();
       if (r.bottom > -50) {
         /* 0 while the roof is in full view, 1 as it leaves the top */
-        var start = Math.min(r.top + window.scrollY, vh * 0.35);
+        var start = Math.min(r.top + window.scrollY, vh * 0.14);
         var p = clamp((start - r.top) / (r.height * 0.75));
         roof.style.setProperty('--gap', (26 * (1 - p)).toFixed(2));
         roof.style.setProperty('--labels', clamp(1 - p * 1.8).toFixed(2));

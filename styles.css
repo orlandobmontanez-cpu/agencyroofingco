@@ -304,24 +304,75 @@ button { font: inherit; cursor: pointer; }
 .hero-proof span:last-child { text-decoration: underline; text-decoration-color: rgba(234, 228, 218, 0.35); text-underline-offset: 5px; }
 .hero-proof:hover { color: var(--highlight); }
 
-/* Roof cutaway: layers drop into place on load, then close up as you scroll.
-   --gap (space between layers) is driven by script.js; without it the roof just sits open. */
+/* Roof cutaway: the roof is installed layer by layer, then closes up as you scroll.
+   --gap (space between layers) is driven by script.js. --t is each part's start time in seconds,
+   --s the overall pace. Without script the sequence plays once on load; with reduced motion
+   the finished roof just shows. script.js holds it until the drawing is on screen. */
 .hero-split {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: clamp(24px, 3vw, 48px); align-items: center;
 }
 .hero-split .hero-title { font-size: clamp(50px, min(7.2vw, 10.6vh), 104px); }
 .hero-split .hero-meta { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 44px); }
-.hero-roof svg { width: 100%; overflow: visible; --gap: 26; }
+.hero-roof { --s: 0.9; position: relative; }
+#roofLayers { width: 100%; overflow: visible; --gap: 26; }
 .roof-layer { transform: translateY(calc((var(--i) * var(--gap) - 50) * -1px)); }
-.roof-drop { animation: roofDrop 0.95s cubic-bezier(0.3, 1.25, 0.5, 1) calc(0.35s + var(--i) * 0.16s) both; }
-.roof-label {
-  opacity: var(--labels, 1);
+.roof-plan { transform: translateY(50px); opacity: 0; }
+.roof-plan polygon { stroke: var(--mid); stroke-width: 1.5; stroke-dasharray: 7 6; }
+.roof-label { opacity: var(--labels, 1); }
+.roof-label path { stroke: var(--mid); stroke-opacity: 0.7; stroke-dasharray: 400; }
+.roof-label text { font-family: var(--f-heading); font-size: 15px; font-weight: 700; letter-spacing: 0.3px; fill: var(--stone); }
+.rr, .rz, .rw, .rs, .rv, .rn, .ri { opacity: 0; }
+.rw { stroke: #FF9A62; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 172; }
+.rs { fill: #FFE3CF; }
+.rv { stroke: #7FA3AE; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 100; }
+.rn { stroke: #A9C6CE; stroke-width: 2.5; stroke-linecap: round; }
+.ri { stroke: #7FA3AE; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; }
+.rp { transform-box: fill-box; transform-origin: center; }
+.rb { transform-origin: 124px 0; }
+
+.roof-story { max-width: 440px; margin-top: 4px; }
+.roof-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.roof-bar i { height: 3px; border-radius: 2px; background: linear-gradient(var(--mid), var(--mid)) 0 0 / 100% 100% no-repeat rgba(234, 228, 218, 0.16); }
+.roof-caps { display: grid; margin-top: 14px; min-height: 50px; }
+.roof-cap { grid-area: 1 / 1; margin: 0; font-size: 15px; line-height: 1.5; color: rgba(234, 228, 218, 0.78); opacity: 0; }
+.roof-cap b { display: block; font-family: var(--f-heading); font-weight: 700; color: var(--stone); }
+.roof-cap-last { opacity: 1; }
+.roof-replay {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 14px var(--f-body); color: var(--highlight); transition: opacity 0.4s var(--ease), color 0.25s var(--ease);
 }
-.roof-label path { stroke-dasharray: 400; animation: drawLine 0.9s var(--ease) calc(1.3s + var(--i) * 0.09s) both; }
-.roof-label text {
-  font-family: var(--f-heading); font-size: 15px; font-weight: 700; letter-spacing: 0.3px; fill: var(--stone);
-  animation: fadeIn 0.7s ease calc(1.5s + var(--i) * 0.09s) both;
+.roof-replay[hidden] { display: inline-flex; visibility: hidden; opacity: 0; }
+.roof-replay svg { width: 16px; height: 16px; transition: transform 0.6s var(--ease); }
+.roof-replay:hover { color: var(--stone); }
+.roof-replay:hover svg { transform: rotate(-180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-roof :where(.rd, .rf, .rp, .ru, .rr, .rz, .rw, .rs, .rv, .rn, .ri, .roof-plan, .roof-label path, .roof-label text, .roof-bar i, .roof-cap) {
+    animation: 0s var(--ease) calc(var(--t, 0) * var(--s) * 1s) both;
+  }
+  .hero-roof .rd { animation-name: roofDrop; animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1); }
+  .hero-roof .rf { animation-name: fadeIn; animation-duration: 0.2s; }
+  .hero-roof .rp { animation-name: roofPop; animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .hero-roof .ru { animation-name: roofUnroll; animation-duration: calc(0.7s * var(--s)); animation-timing-function: linear; }
+  .hero-roof .rr { animation-name: roofRoll; animation-duration: calc(0.7s * var(--s)); animation-timing-function: linear; }
+  .hero-roof .rc { animation-duration: calc(0.4s * var(--s)); }
+  .hero-roof .rz { animation-name: roofPaint; animation-duration: calc(1.68s * var(--s)); animation-timing-function: linear; }
+  .hero-roof .rw { animation-name: roofWeld; animation-duration: 0.9s; }
+  .hero-roof .rs { animation-name: roofSpark; animation-duration: 0.45s; animation-timing-function: linear; }
+  .hero-roof .rn { animation-name: roofRain; animation-duration: 0.4s; animation-timing-function: ease-in; }
+  .hero-roof .ri { animation-name: roofRipple; animation-duration: 0.9s; }
+  .hero-roof .rv { animation-name: roofFlow; animation-duration: 1.3s; animation-timing-function: ease-in; }
+  .hero-roof .roof-plan { animation-name: roofPlan; animation-duration: 1.6s; }
+  .hero-roof .roof-label path { animation-name: drawLine; animation-duration: 0.7s; }
+  .hero-roof .roof-label text { animation-name: fadeIn; animation-duration: 0.6s; }
+  .hero-roof .roof-bar i { animation-name: roofBar; animation-duration: calc(var(--d) * var(--s) * 1s); animation-timing-function: linear; }
+  .hero-roof .roof-cap { animation-name: roofCap; animation-duration: calc(var(--d) * var(--s) * 1s); animation-timing-function: linear; }
+  .hero-roof .roof-cap-last { animation-name: fadeIn; animation-duration: 0.5s; }
+  /* Rolls, sparks and water stay hidden until their turn */
+  .hero-roof :is(.rr, .rz, .rw, .rs, .rv, .rn, .ri) { animation-fill-mode: forwards; }
+  .hero-roof.is-waiting * { animation-play-state: paused; }
+  .hero-roof.is-reset * { animation: none !important; }
 }
 @media (max-width: 880px) {
   .hero-split { grid-template-columns: minmax(0, 1fr); }
@@ -367,7 +418,27 @@ button { font: inherit; cursor: pointer; }
   from { clip-path: inset(0 0 100% 0); transform: translateY(45%); }
   to   { clip-path: inset(0 0 -10% 0); transform: none; }
 }
-@keyframes roofDrop { from { opacity: 0; transform: translateY(-130px); } 45% { opacity: 1; } }
+@keyframes roofDrop { from { opacity: 0; transform: translateY(-110px); } 40% { opacity: 1; } }
+@keyframes roofPop { from { opacity: 0; transform: scale(0); } }
+@keyframes roofUnroll { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes roofRoll {
+  0% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(147.2px, 85px); }
+}
+@keyframes roofPaint {
+  0% { opacity: 0; transform: none; } 3% { opacity: 1; }
+  24% { transform: translate(107.4px, 62px); } 25% { transform: translate(57.6px, 90.75px); }
+  49% { transform: translate(-49.8px, 28.75px); } 50% { transform: translate(-99.6px, 57.5px); }
+  74% { transform: translate(7.8px, 119.5px); } 75% { transform: translate(-42px, 148.25px); }
+  97% { opacity: 1; } 99%, 100% { opacity: 0; transform: translate(-149.4px, 86.25px); }
+}
+@keyframes roofWeld { from { opacity: 1; stroke-dashoffset: 172; } 50% { opacity: 1; stroke-dashoffset: 0; } to { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes roofSpark { from { opacity: 1; transform: none; } 90% { opacity: 1; } to { opacity: 0; transform: translate(147.2px, 85px); } }
+@keyframes roofRain { from { opacity: 0; transform: translateY(-120px); } 25% { opacity: 1; } 95% { opacity: 1; } to { opacity: 0; transform: none; } }
+@keyframes roofRipple { from { opacity: 0.9; transform: scale(0.15); } to { opacity: 0; transform: scale(1.1); } }
+@keyframes roofFlow { from { opacity: 0; stroke-dashoffset: 34; } 15%, 80% { opacity: 0.9; } to { opacity: 0; stroke-dashoffset: -100; } }
+@keyframes roofPlan { from { opacity: 0.9; } 60% { opacity: 0.6; } to { opacity: 0; } }
+@keyframes roofBar { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+@keyframes roofCap { from { opacity: 0; } 12%, 90% { opacity: 1; } to { opacity: 0; } }
 @keyframes drawLine { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes fadeUp {
@@ -892,36 +963,40 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 
 .contact-form .btn { margin-top: 8px; }
 
-.contact-book-label {
-  margin: 0 0 12px;
-  font-family: var(--f-heading);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
+.contact-book {
+  background: radial-gradient(ellipse at 90% 0%, rgba(151, 73, 48, 0.5) 0%, transparent 62%) var(--ink);
+  color: var(--stone); border-radius: 4px; padding: clamp(32px, 5vw, 60px); border: 0;
 }
+.contact-book-label {
+  margin: 0 0 16px;
+  font-family: var(--f-display);
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+.contact-book .btn-primary { --sweep: var(--stone); }
+.contact-book .btn-primary:hover { color: var(--ink); }
 .contact-book-text {
-  margin: 0 0 20px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink);
+  margin: 0 0 26px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(234, 228, 218, 0.82);
 }
 
 .form-fallback {
   margin: 20px 0 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
-  color: var(--muted);
-  text-align: center;
+  color: rgba(234, 228, 218, 0.74);
 }
 .form-fallback a {
-  color: var(--copper);
+  white-space: nowrap;
+  color: var(--highlight);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.form-fallback a:hover { color: var(--ink); }
+.form-fallback a:hover { color: var(--stone); }
 
 /* FOOTER */
 .footer {
@@ -934,15 +1009,21 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .footer-inner {
   max-width: var(--maxw);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(20px, 3vw, 32px);
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1fr;
+  gap: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.footer-meta {
+  grid-column: 1 / -1; display: grid; gap: 10px; padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid rgba(234, 228, 218, 0.12);
+}
+@media (max-width: 880px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-lockup, .footer-lockup + .footer-links { grid-column: 1 / -1; }
 }
 
-.footer-lockup img { max-width: 220px; height: auto; }
-.footer-lockup { margin-bottom: 8px; }
+.footer-lockup img { width: 150px; height: auto; }
 
 .footer-tagline {
   font-family: var(--f-serif);
@@ -954,12 +1035,9 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 }
 
 .footer-line {
-  font-family: var(--f-heading);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--mid);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(234, 228, 218, 0.86);
   margin: 0;
 }
 
@@ -967,7 +1045,7 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
   font-size: 12px;
   line-height: 1.6;
   color: rgba(234, 228, 218, 0.58);
-  max-width: 580px;
+  text-wrap: pretty;
   margin: 0;
 }
 
@@ -1031,13 +1109,14 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .text-link:hover { color: var(--copper); }
 .section-ink .text-link:hover { color: var(--highlight); }
 
-.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
-.footer-links a {
-  font-family: var(--f-heading); font-size: 13px; font-weight: 700; letter-spacing: 2.5px;
-  text-transform: uppercase; color: var(--stone); padding: 14px 0; min-height: 48px; box-sizing: border-box;
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-links::before {
+  content: attr(aria-label); margin-bottom: 8px; font-family: var(--f-heading); font-size: 14px; font-weight: 700; color: var(--mid);
 }
-.footer-areas { margin-top: -8px; }
-.footer-areas a { color: var(--mid); }
+.footer-links a {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: 15.5px; font-weight: 500; color: rgba(234, 228, 218, 0.86);
+}
+.footer-links a:hover { color: var(--highlight); }
 .footer-links a:hover { color: var(--highlight); }
 
 @media (max-width: 480px) {
