@@ -82,6 +82,24 @@ button { font: inherit; cursor: pointer; }
   border-bottom-color: rgba(28, 26, 24, 0.14);
 }
 
+/* The CRM's topographic lines, cut out of a rose gold sheen on the right of the bar */
+.nav::before {
+  content: ''; position: absolute; top: 0; right: 0; width: 285px; height: 84px; pointer-events: none;
+  background: linear-gradient(105deg, #A4523D 0%, #BE6F60 22%, #DB9A8D 40%, #F5CDC3 50%, #DB9A8D 60%, #BE6F60 78%, #A4523D 100%) 0 0 / 300% 100%;
+  --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-130 0 380 84' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M250 124C224 120 214 100 210 80C206 56 186 38 178-10M250 98C236 94 230 80 228 66C225 46 212 30 206-10M250 70C244 62 242 48 240 36C238 22 234 10 232-10M250 150C214 146 196 120 190 92C184 62 160 44 150-10M250 176C204 172 176 142 168 106C160 70 132 52 122-10M250 202C194 198 156 164 146 120C136 78 104 60 94-10M250 228C184 224 136 186 124 134C112 86 76 68 66-10M250 254C174 250 116 208 102 148C88 94 48 76 38-10M250 280C164 276 96 230 80 162C64 102 20 84 10-10M250 306C154 302 76 252 58 176C40 110 -8 92 -18-10M250 332C144 328 56 274 36 190C16 118 -36 100 -46-10M250 358C134 354 36 296 14 204C-8 126 -64 108 -74-10M250 384C124 380 16 318 -8 218C-32 134 -92 116 -102-10M250 410C114 406 -4 340 -30 232C-56 142 -120 124 -130-10'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(to right, transparent, #000 45%), var(--lines) right top / 380px 84px no-repeat;
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, transparent, #000 45%), var(--lines) right top / 380px 84px no-repeat;
+  mask-composite: intersect;
+}
+.nav-inner { position: relative; }
+@media (min-width: 1500px) { .nav::before { width: 380px; } }
+@media (max-width: 640px) { .nav::before { height: 78px; width: 215px; } }
+/* Clear patch so the lines never run through the menu icon */
+.nav-toggle { background: radial-gradient(circle, var(--stone) 55%, transparent 72%) !important; }
+@media (prefers-reduced-motion: no-preference) { .nav::before { animation: topoShimmer 7s linear infinite; } }
+@keyframes topoShimmer { from { background-position: 150% 0; } to { background-position: 0 0; } }
+
 .nav-inner {
   max-width: calc(var(--maxw) + 2 * var(--gutter));
   margin: 0 auto;
@@ -324,7 +342,8 @@ button { font: inherit; cursor: pointer; }
 .roof-label text { font-family: var(--f-heading); font-size: 15px; font-weight: 700; letter-spacing: 0.3px; fill: var(--stone); }
 .rr, .rz, .rw, .rs, .rv, .rn, .ri { opacity: 0; }
 .rw { stroke: #FF9A62; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 172; }
-.rs { fill: #FFE3CF; }
+.rs { fill: url(#rfHeat); }
+.rg { opacity: 0; }
 .rv { stroke: #7FA3AE; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 34 100; }
 .rn { stroke: #A9C6CE; stroke-width: 2.5; stroke-linecap: round; }
 .ri { stroke: #7FA3AE; stroke-width: 1.6; transform-box: fill-box; transform-origin: center; }
@@ -348,7 +367,7 @@ button { font: inherit; cursor: pointer; }
 .roof-replay:hover svg { transform: rotate(-180deg); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-roof :where(.rd, .rf, .rp, .ru, .rr, .rz, .rw, .rs, .rv, .rn, .ri, .roof-plan, .roof-label path, .roof-label text, .roof-bar i, .roof-cap) {
+  .hero-roof :where(.rd, .rf, .rp, .ru, .rr, .rz, .rw, .rs, .rv, .rn, .ri, .rg, .roof-plan, .roof-label path, .roof-label text, .roof-bar i, .roof-cap) {
     animation: 0s var(--ease) calc(var(--t, 0) * var(--s) * 1s) both;
   }
   .hero-roof .rd { animation-name: roofDrop; animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1); }
@@ -363,6 +382,7 @@ button { font: inherit; cursor: pointer; }
   .hero-roof .rn { animation-name: roofRain; animation-duration: 0.4s; animation-timing-function: ease-in; }
   .hero-roof .ri { animation-name: roofRipple; animation-duration: 0.9s; }
   .hero-roof .rv { animation-name: roofFlow; animation-duration: 1.3s; animation-timing-function: ease-in; }
+  .hero-roof .rg { animation-name: roofShine; animation-duration: 1.4s; animation-timing-function: ease-in-out; }
   .hero-roof .roof-plan { animation-name: roofPlan; animation-duration: 1.6s; }
   .hero-roof .roof-label path { animation-name: drawLine; animation-duration: 0.7s; }
   .hero-roof .roof-label text { animation-name: fadeIn; animation-duration: 0.6s; }
@@ -436,6 +456,7 @@ button { font: inherit; cursor: pointer; }
 @keyframes roofRain { from { opacity: 0; transform: translateY(-120px); } 25% { opacity: 1; } 95% { opacity: 1; } to { opacity: 0; transform: none; } }
 @keyframes roofRipple { from { opacity: 0.9; transform: scale(0.15); } to { opacity: 0; transform: scale(1.1); } }
 @keyframes roofFlow { from { opacity: 0; stroke-dashoffset: 34; } 15%, 80% { opacity: 0.9; } to { opacity: 0; stroke-dashoffset: -100; } }
+@keyframes roofShine { from { opacity: 1; transform: none; } 99% { opacity: 1; } to { opacity: 0; transform: translateX(230px); } }
 @keyframes roofPlan { from { opacity: 0.9; } 60% { opacity: 0.6; } to { opacity: 0; } }
 @keyframes roofBar { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
 @keyframes roofCap { from { opacity: 0; } 12%, 90% { opacity: 1; } to { opacity: 0; } }
