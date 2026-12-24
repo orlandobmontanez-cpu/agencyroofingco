@@ -30,7 +30,7 @@
     topo.setAttribute('aria-hidden', 'true');
     topo.innerHTML = '<i class="t-shade"></i><i class="t-metal"></i><i class="t-edge"></i><i class="t-sun"></i>';
     /* Glints sit on the lines: x from the right edge, y from the top */
-    var glints = [[17, 60], [61, 24], [74, 58], [121, 20], [137, 52], [177, 26]].map(function (g) {
+    var glints = [[61, 24], [74, 58], [121, 20], [137, 52], [177, 26]].map(function (g) {
       var b = document.createElement('b');
       b.style.right = g[0] - 15 + 'px'; b.style.top = g[1] + 'px';
       topo.appendChild(b);
@@ -47,8 +47,8 @@
       glints.forEach(function (g) {
         var d = Math.abs((0.56 + light.x * 0.42) * width - (width - g.x)) / 34 + Math.abs(light.y * 40 + 42 - g.y) / 110;
         var o = Math.max(0, 1 - d);
-        g.el.style.opacity = o.toFixed(2);
-        g.el.style.transform = 'scale(' + (0.4 + o * 0.7).toFixed(2) + ') rotate(' + (light.x * 40).toFixed(1) + 'deg)';
+        g.el.style.opacity = (o * 0.6).toFixed(2);
+        g.el.style.transform = 'scale(' + (0.4 + o * 0.7).toFixed(2) + ')';
       });
     };
     paint();

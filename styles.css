@@ -108,13 +108,10 @@ button { font: inherit; cursor: pointer; }
 .nav-topo .t-sun {
   background: radial-gradient(circle at calc(56% + var(--lx) * 42%) calc(50% + var(--ly) * 60%), #FFFFFF 0, #FFF0EA 14px, rgba(255, 205, 190, 0.75) 34px, transparent 74px);
 }
+/* Glints: a small soft catch of light on the line, meant to be noticed second */
 .nav-topo b {
   position: absolute; width: 30px; height: 30px; margin-top: -15px; opacity: 0;
-  background: radial-gradient(circle, #FFFFFF 0 7%, rgba(255, 236, 228, 0.95) 14%, rgba(206, 112, 90, 0.5) 24%, rgba(226, 150, 130, 0.22) 42%, transparent 66%);
-}
-.nav-topo b::before {
-  content: ''; position: absolute; inset: 0; background: #FFFFFF; filter: drop-shadow(0 0 1px #C0604A);
-  clip-path: polygon(50% 0, 53% 47%, 100% 50%, 53% 53%, 50% 100%, 47% 53%, 0 50%, 47% 47%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 4%, rgba(255, 240, 234, 0.55) 9%, rgba(226, 150, 130, 0.14) 18%, transparent 30%);
 }
 .nav-inner { position: relative; }
 @media (min-width: 1500px) { .nav-topo { width: 380px; } }
