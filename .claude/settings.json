@@ -1,0 +1,17 @@
+{
+  "env": {
+    "ECC_HOOKS_ENABLED": "false"
+  },
+  "extraKnownMarketplaces": {
+    "ecc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/affaan-m/ECC.git",
+        "ref": "v2.2.3"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ecc@ecc": true
+  }
+}
