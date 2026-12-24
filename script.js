@@ -21,6 +21,92 @@
     onScroll();
   }
 
+  /* ------------ Rose gold lines in the header: the light moves with the phone ------------
+     Android reads the tilt straight away. iPhones only allow it after a tap and a yes, so we never
+     ask on our own: tapping the lines turns it on. Until then scrolling and touch move the light. */
+  if (nav) {
+    var topo = document.createElement('span');
+    topo.className = 'nav-topo';
+    topo.setAttribute('aria-hidden', 'true');
+    topo.innerHTML = '<i class="t-shade"></i><i class="t-metal"></i><i class="t-edge"></i><i class="t-sun"></i>';
+    /* Glints sit on the lines: x from the right edge, y from the top */
+    var glints = [[17, 60], [61, 24], [74, 58], [121, 20], [137, 52], [177, 26]].map(function (g) {
+      var b = document.createElement('b');
+      b.style.right = g[0] - 15 + 'px'; b.style.top = g[1] + 'px';
+      topo.appendChild(b);
+      return { el: b, x: g[0], y: g[1] };
+    });
+    nav.insertBefore(topo, nav.firstChild);
+
+    var light = { x: 0.15, y: 0, tx: 0.15, ty: 0 };
+    var width = topo.offsetWidth || 285;
+    var lim = function (v) { return Math.max(-1, Math.min(1, v)); };
+    var paint = function () {
+      topo.style.setProperty('--lx', light.x.toFixed(3));
+      topo.style.setProperty('--ly', light.y.toFixed(3));
+      glints.forEach(function (g) {
+        var d = Math.abs((0.56 + light.x * 0.42) * width - (width - g.x)) / 34 + Math.abs(light.y * 40 + 42 - g.y) / 110;
+        var o = Math.max(0, 1 - d);
+        g.el.style.opacity = o.toFixed(2);
+        g.el.style.transform = 'scale(' + (0.4 + o * 0.7).toFixed(2) + ') rotate(' + (light.x * 40).toFixed(1) + 'deg)';
+      });
+    };
+    paint();
+
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var tilting = false, pushed = 0, rest = null, odd = false;
+      var aim = function (x, y) { light.tx = lim(x); light.ty = lim(y); pushed = Date.now(); };
+
+      var onTilt = function (e) {
+        if (e.gamma === null || e.beta === null) return;
+        var turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+        var side = e.gamma, tip = e.beta;
+        if (turn === 90) { side = e.beta; tip = -e.gamma; }
+        else if (turn === 270 || turn === -90) { side = -e.beta; tip = e.gamma; }
+        /* However they hold the phone becomes "level", so small tilts always show */
+        if (!rest) rest = { s: side, t: tip };
+        rest.s += (side - rest.s) * 0.006; rest.t += (tip - rest.t) * 0.006;
+        tilting = true;
+        aim((side - rest.s) / 20, (tip - rest.t) / 20);
+      };
+      var needsAsk = window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function';
+      /* Always listen: a phone that wants permission first simply sends nothing until it has it */
+      if (window.DeviceOrientationEvent) window.addEventListener('deviceorientation', onTilt);
+      if (needsAsk) {
+        nav.addEventListener('click', function (e) {
+          if (tilting || e.target.closest('a, button, .mobile-menu') || e.clientX < window.innerWidth / 2) return;
+          DeviceOrientationEvent.requestPermission().catch(function () {});
+        });
+      }
+
+      window.addEventListener('pointermove', function (e) {
+        if (!tilting) aim(e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1);
+      }, { passive: true });
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (!tilting) aim(Math.sin(y / 260), Math.cos(y / 340) * 0.6);
+      }, { passive: true });
+
+      var prev = 0;
+      requestAnimationFrame(function step(t) {
+        requestAnimationFrame(step);
+        var idle = Date.now() - pushed > 2500;
+        /* Left alone, the light drifts slowly, at half the frame rate to spare the battery */
+        if (idle) {
+          odd = !odd; if (odd) return;
+          if (!tilting) { light.tx = Math.sin(t / 2600) * 0.85; light.ty = Math.cos(t / 3700) * 0.5; }
+        }
+        /* Timed, not per frame, so it keeps up with the hand on slower phones */
+        var ease = 1 - Math.exp(-Math.min(120, t - prev) / (idle ? 420 : 95));
+        prev = t;
+        var dx = (light.tx - light.x) * ease, dy = (light.ty - light.y) * ease;
+        if (Math.abs(dx) + Math.abs(dy) < 0.0006) return;
+        light.x += dx; light.y += dy;
+        paint();
+      });
+    }
+  }
+
   /* ------------ Mobile menu toggle ------------ */
   var toggle = document.getElementById('navToggle');
   var menu = document.getElementById('mobileMenu');

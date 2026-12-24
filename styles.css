@@ -82,23 +82,45 @@ button { font: inherit; cursor: pointer; }
   border-bottom-color: rgba(28, 26, 24, 0.14);
 }
 
-/* The CRM's topographic lines, cut out of a rose gold sheen on the right of the bar */
-.nav::before {
-  content: ''; position: absolute; top: 0; right: 0; width: 285px; height: 84px; pointer-events: none;
-  background: linear-gradient(105deg, #A4523D 0%, #BE6F60 22%, #DB9A8D 40%, #F5CDC3 50%, #DB9A8D 60%, #BE6F60 78%, #A4523D 100%) 0 0 / 300% 100%;
-  --lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-130 0 380 84' fill='none' stroke='%23000' stroke-width='1.9'%3E%3Cpath d='M250 124C224 120 214 100 210 80C206 56 186 38 178-10M250 98C236 94 230 80 228 66C225 46 212 30 206-10M250 70C244 62 242 48 240 36C238 22 234 10 232-10M250 150C214 146 196 120 190 92C184 62 160 44 150-10M250 176C204 172 176 142 168 106C160 70 132 52 122-10M250 202C194 198 156 164 146 120C136 78 104 60 94-10M250 228C184 224 136 186 124 134C112 86 76 68 66-10M250 254C174 250 116 208 102 148C88 94 48 76 38-10M250 280C164 276 96 230 80 162C64 102 20 84 10-10M250 306C154 302 76 252 58 176C40 110 -8 92 -18-10M250 332C144 328 56 274 36 190C16 118 -36 100 -46-10M250 358C134 354 36 296 14 204C-8 126 -64 108 -74-10M250 384C124 380 16 318 -8 218C-32 134 -92 116 -102-10M250 410C114 406 -4 340 -30 232C-56 142 -120 124 -130-10'/%3E%3C/svg%3E");
-  -webkit-mask: linear-gradient(to right, transparent, #000 45%), var(--lines) right top / 380px 84px no-repeat;
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(to right, transparent, #000 45%), var(--lines) right top / 380px 84px no-repeat;
-  mask-composite: intersect;
+/* The CRM's topographic lines as polished rose gold. script.js adds the layers and moves the light:
+   --lx / --ly (-1 to 1) follow the phone's tilt, a finger, the mouse or the scroll. */
+.nav-topo {
+  --lx: 0; --ly: 0;
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-130 0 380 84' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M250 124C224 120 214 100 210 80C206 56 186 38 178-10M250 98C236 94 230 80 228 66C225 46 212 30 206-10M250 70C244 62 242 48 240 36C238 22 234 10 232-10M250 150C214 146 196 120 190 92C184 62 160 44 150-10M250 176C204 172 176 142 168 106C160 70 132 52 122-10M250 202C194 198 156 164 146 120C136 78 104 60 94-10M250 228C184 224 136 186 124 134C112 86 76 68 66-10M250 254C174 250 116 208 102 148C88 94 48 76 38-10M250 280C164 276 96 230 80 162C64 102 20 84 10-10M250 306C154 302 76 252 58 176C40 110 -8 92 -18-10M250 332C144 328 56 274 36 190C16 118 -36 100 -46-10M250 358C134 354 36 296 14 204C-8 126 -64 108 -74-10M250 384C124 380 16 318 -8 218C-32 134 -92 116 -102-10M250 410C114 406 -4 340 -30 232C-56 142 -120 124 -130-10'/%3E%3C/svg%3E");
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-130 0 380 84' fill='none' stroke='%23000' stroke-width='0.8'%3E%3Cpath d='M250 124C224 120 214 100 210 80C206 56 186 38 178-10M250 98C236 94 230 80 228 66C225 46 212 30 206-10M250 70C244 62 242 48 240 36C238 22 234 10 232-10M250 150C214 146 196 120 190 92C184 62 160 44 150-10M250 176C204 172 176 142 168 106C160 70 132 52 122-10M250 202C194 198 156 164 146 120C136 78 104 60 94-10M250 228C184 224 136 186 124 134C112 86 76 68 66-10M250 254C174 250 116 208 102 148C88 94 48 76 38-10M250 280C164 276 96 230 80 162C64 102 20 84 10-10M250 306C154 302 76 252 58 176C40 110 -8 92 -18-10M250 332C144 328 56 274 36 190C16 118 -36 100 -46-10M250 358C134 354 36 296 14 204C-8 126 -64 108 -74-10M250 384C124 380 16 318 -8 218C-32 134 -92 116 -102-10M250 410C114 406 -4 340 -30 232C-56 142 -120 124 -130-10'/%3E%3C/svg%3E");
+  position: absolute; top: 0; right: 0; width: 285px; height: 84px; pointer-events: none; overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 45%); mask: linear-gradient(to right, transparent, #000 45%);
+}
+.nav-topo i { position: absolute; inset: 0; -webkit-mask: var(--line) right top / 380px 84px no-repeat; mask: var(--line) right top / 380px 84px no-repeat; }
+/* underside, so each line has thickness */
+.nav-topo .t-shade { background: #5E2417; opacity: 0.5; transform: translate(0.9px, 1px); }
+/* the metal: dark and bright bands slide across as the light moves */
+.nav-topo .t-metal {
+  background: linear-gradient(108deg, #8E3F2E 0%, #C47563 11%, #F0BFB2 17%, #C47563 23%, #93432F 36%, #B9685A 45%, #FFE7DF 50%, #E2A093 54%, #A04E3B 66%, #D08978 78%, #F3C9BD 83%, #B5604E 89%, #8E3F2E 100%)
+    calc(50% + var(--lx) * 50%) 0 / 260% 100%;
+}
+/* lit bevel along the top edge */
+.nav-topo .t-edge {
+  -webkit-mask-image: var(--edge); mask-image: var(--edge); transform: translate(-0.6px, -0.4px);
+  background: linear-gradient(108deg, transparent 20%, #FFF3EE 42%, #FFFFFF 50%, #FFF3EE 58%, transparent 80%) calc(50% + var(--lx) * 50%) 0 / 260% 100%;
+}
+/* the sun's hot spot */
+.nav-topo .t-sun {
+  background: radial-gradient(circle at calc(56% + var(--lx) * 42%) calc(50% + var(--ly) * 60%), #FFFFFF 0, #FFF0EA 14px, rgba(255, 205, 190, 0.75) 34px, transparent 74px);
+}
+.nav-topo b {
+  position: absolute; width: 30px; height: 30px; margin-top: -15px; opacity: 0;
+  background: radial-gradient(circle, #FFFFFF 0 7%, rgba(255, 236, 228, 0.95) 14%, rgba(206, 112, 90, 0.5) 24%, rgba(226, 150, 130, 0.22) 42%, transparent 66%);
+}
+.nav-topo b::before {
+  content: ''; position: absolute; inset: 0; background: #FFFFFF; filter: drop-shadow(0 0 1px #C0604A);
+  clip-path: polygon(50% 0, 53% 47%, 100% 50%, 53% 53%, 50% 100%, 47% 53%, 0 50%, 47% 47%);
 }
 .nav-inner { position: relative; }
-@media (min-width: 1500px) { .nav::before { width: 380px; } }
-@media (max-width: 640px) { .nav::before { height: 78px; width: 215px; } }
+@media (min-width: 1500px) { .nav-topo { width: 380px; } }
+@media (max-width: 640px) { .nav-topo { height: 78px; width: 215px; } }
 /* Clear patch so the lines never run through the menu icon */
 .nav-toggle { background: radial-gradient(circle, var(--stone) 55%, transparent 72%) !important; }
-@media (prefers-reduced-motion: no-preference) { .nav::before { animation: topoShimmer 7s linear infinite; } }
-@keyframes topoShimmer { from { background-position: 150% 0; } to { background-position: 0 0; } }
 
 .nav-inner {
   max-width: calc(var(--maxw) + 2 * var(--gutter));
