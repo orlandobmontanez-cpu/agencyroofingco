@@ -1024,6 +1024,13 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
   font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--copper);
 }
 
+.text-link {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--copper);
+  text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.text-link:hover { color: var(--copper); }
+.section-ink .text-link:hover { color: var(--highlight); }
+
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 .footer-links a {
   font-family: var(--f-heading); font-size: 13px; font-weight: 700; letter-spacing: 2.5px;
