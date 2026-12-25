@@ -190,63 +190,58 @@
     });
   }
 
-  /* ------------ Parapet lesson: plays through the leaks, or tap one to follow it ------------ */
-  var pw = document.getElementById('parapet');
-  if (pw) {
-    var pwTabs = pw.querySelectorAll('.pw-tab');
-    var pwCaps = pw.querySelectorAll('.pw-cap');
-    var pwAgain = document.getElementById('pwReplay');
-    var pwStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pwTimer = null, pwLeft = 0, pwSince = 0, pwStep = 1, pwAuto = false, pwSeen = false;
-    var pwTime = function (n) { return n < 5 ? 6200 : 5200; };
-    var pwShow = function (n) {
-      pwStep = n;
+  /* ------------ Animated lessons (parapet, drainage): play through the steps, or tap one ------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.pw'), function (pw) {
+    var tabs = pw.querySelectorAll('.pw-tab');
+    var caps = pw.querySelectorAll('.pw-cap');
+    var again = pw.querySelector('.pw-replay');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var last = tabs.length, timer = null, left = 0, since = 0, step = 1, auto = false, seen = false;
+    var time = function (n) { return n < 5 ? 6200 : 5200; };
+    var show = function (n) {
+      step = n;
       pw.setAttribute('data-step', n);
-      Array.prototype.forEach.call(pwTabs, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-go') === n ? 'true' : 'false'); });
-      Array.prototype.forEach.call(pwCaps, function (c) { c.classList.toggle('is-on', +c.getAttribute('data-cap') === n); });
+      Array.prototype.forEach.call(tabs, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-go') === n ? 'true' : 'false'); });
+      Array.prototype.forEach.call(caps, function (c) { c.classList.toggle('is-on', +c.getAttribute('data-cap') === n); });
     };
-    var pwStop = function () { pwAuto = false; clearTimeout(pwTimer); pw.classList.remove('is-auto'); pwAgain.hidden = pwStill; };
-    var pwWait = function (ms) { pwLeft = ms; pwSince = Date.now(); clearTimeout(pwTimer); pwTimer = setTimeout(pwNext, ms); };
-    var pwNext = function () {
-      if (pwStep >= 6) { pwStop(); return; }
-      pwShow(pwStep + 1);
-      pw.style.setProperty('--dur', pwTime(pwStep) + 'ms');
-      pwWait(pwTime(pwStep));
+    var restart = function (n) { pw.setAttribute('data-step', '0'); pw.getBoundingClientRect(); show(n); };
+    var stop = function () { auto = false; clearTimeout(timer); pw.classList.remove('is-auto'); again.hidden = still; };
+    var wait = function (ms) { left = ms; since = Date.now(); clearTimeout(timer); timer = setTimeout(next, ms); };
+    var next = function () {
+      if (step >= last) { stop(); return; }
+      show(step + 1);
+      pw.style.setProperty('--dur', time(step) + 'ms');
+      wait(time(step));
     };
-    var pwPlay = function () {
-      pw.setAttribute('data-step', '0');
-      pw.getBoundingClientRect();
-      pwAuto = true; pwAgain.hidden = true;
-      pw.style.setProperty('--dur', pwTime(1) + 'ms');
+    var play = function () {
+      auto = true; again.hidden = true;
+      pw.style.setProperty('--dur', time(1) + 'ms');
       pw.classList.add('is-auto');
-      pwShow(1); pwWait(pwTime(1));
+      restart(1); wait(time(1));
     };
     pw.classList.add('is-live');
-    pwShow(1);
+    show(1);
     pw.addEventListener('click', function (e) {
       var hit = e.target.closest('[data-go]');
       if (!hit) return;
-      var n = +hit.getAttribute('data-go');
-      pwSeen = true; /* a tap always wins over the autoplay */
-      pwStop();
+      seen = true; /* a tap always wins over the autoplay */
+      stop();
       pw.querySelector('.pw-caps').setAttribute('aria-live', 'polite');
-      pw.setAttribute('data-step', '0'); pw.getBoundingClientRect();
-      pwShow(n);
+      restart(+hit.getAttribute('data-go'));
     });
-    pwAgain.addEventListener('click', pwPlay);
-    if (!pwStill && 'IntersectionObserver' in window) {
-      pw.setAttribute('data-step', '0');
+    again.addEventListener('click', play);
+    if (!still && 'IntersectionObserver' in window) {
       /* Starts when the drawing is on screen, rests while it isn't */
       new IntersectionObserver(function (es) {
         var on = es[es.length - 1].isIntersecting;
         pw.classList.toggle('is-off', !on);
-        if (on && !pwSeen) { pwSeen = true; pwPlay(); return; }
-        if (!pwAuto) return;
-        if (on) pwWait(pwLeft);
-        else { clearTimeout(pwTimer); pwLeft = Math.max(400, pwLeft - (Date.now() - pwSince)); }
+        if (on && !seen) { seen = true; play(); return; }
+        if (!auto) return;
+        if (on) wait(left);
+        else { clearTimeout(timer); left = Math.max(400, left - (Date.now() - since)); }
       }, { threshold: 0.3 }).observe(pw.querySelector('.pw-stage'));
     }
-  }
+  });
 
   /* ------------ Before / after slider ------------ */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
