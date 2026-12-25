@@ -227,6 +227,7 @@
       var hit = e.target.closest('[data-go]');
       if (!hit) return;
       var n = +hit.getAttribute('data-go');
+      pwSeen = true; /* a tap always wins over the autoplay */
       pwStop();
       pw.querySelector('.pw-caps').setAttribute('aria-live', 'polite');
       pw.setAttribute('data-step', '0'); pw.getBoundingClientRect();
