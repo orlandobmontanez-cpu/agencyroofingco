@@ -284,10 +284,11 @@
         <div class="section-header">
           <span class="section-eyebrow">Why Water Sits on Your Roof</span>
           <h2 class="section-title">Give the rain<br/><em>a way out.</em></h2>
-          <p class="section-lede">Watch how slope clears a flat roof, or tap a step. Full tapered insulation usually goes in with a new roof. If yours only has a low spot or a slow canale, we'll tell you.</p>
+          <p class="section-lede">Watch how slope clears a flat roof, or tap a step. Then turn the house and look around. Full tapered insulation usually goes in with a new roof. If yours only has a low spot or a slow canale, we'll tell you.</p>
         </div>
         <div class="pw dr" id="drainage" data-step="1">
           <div class="pw-stage">
+            <div class="dr-box">
 <svg viewBox="0 0 460 424" fill="none" role="img" aria-label="Flat roof with parapets and two canales. On a dead flat roof the rain ponds. Tapered insulation adds slope, and a cricket pushes the last of the water to the canales."><defs><linearGradient id="drF" gradientUnits="userSpaceOnUse" x1="451" y1="246" x2="8" y2="202"><stop offset="0" stop-color="#D3CBBE"/><stop offset="0.5" stop-color="#EDE8DF"/><stop offset="1" stop-color="#CFC6B8"/></linearGradient><linearGradient id="drS" gradientUnits="userSpaceOnUse" x1="321" y1="131" x2="138" y2="273"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#ECE6DB"/><stop offset="1" stop-color="#C9C0B2"/></linearGradient><linearGradient id="drI" gradientUnits="userSpaceOnUse" x1="451" y1="206" x2="8" y2="198"><stop offset="0" stop-color="#F3D0C6"/><stop offset="0.5" stop-color="#E3B4AA"/><stop offset="1" stop-color="#D3A297"/></linearGradient><linearGradient id="drL" gradientUnits="userSpaceOnUse" x1="8" y1="202" x2="268" y2="422"><stop offset="0" stop-color="#C08C71"/><stop offset="1" stop-color="#A9765C"/></linearGradient><linearGradient id="drR" gradientUnits="userSpaceOnUse" x1="268" y1="352" x2="451" y2="316"><stop offset="0" stop-color="#D9AB92"/><stop offset="1" stop-color="#C3927A"/></linearGradient><radialGradient id="drFl"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
 <ellipse cx="230" cy="316" rx="226" ry="112" fill="url(#drFl)"/>
 <polygon points="8.0,202.0 267.8,352.0 267.8,424.0 8.0,274.0" fill="url(#drL)"/>
@@ -348,6 +349,9 @@
 <g class="dr-tag t2"><path d="M110 249L52 127"/><circle cx="110" cy="249" r="3"/><rect x="12" y="103" width="80" height="26" rx="4"/><text x="52" y="121">Low side</text></g>
 <g class="dr-tag t3"><path d="M152 262L82 128"/><circle cx="152" cy="262" r="3"/><rect x="35" y="104" width="94" height="26" rx="4"/><text x="82" y="122">Stuck here</text></g>
 <g class="dr-tag t4"><path d="M162 246L78 122"/><circle cx="162" cy="246" r="3"/><rect x="42" y="98" width="72" height="26" rx="4"/><text x="78" y="116">Cricket</text></g></svg>
+            <canvas class="dr-spin" id="drSpin" tabindex="0" role="img" aria-label="The same house in 3D with solid walls. The cricket sits lower than the parapet from every side. Drag or use the arrow keys to turn it."></canvas>
+            <span class="dr-hint" aria-hidden="true">&larr; Drag to turn &rarr;</span>
+            </div>
           </div>
           <div class="pw-side">
             <div class="pw-tabs pw-tabs-2" role="group" aria-label="Choose a step">
@@ -355,12 +359,14 @@
               <button type="button" class="pw-tab" data-go="2" aria-pressed="false"><span>2</span>Slope<i></i></button>
               <button type="button" class="pw-tab" data-go="3" aria-pressed="false"><span>3</span>Low spot<i></i></button>
               <button type="button" class="pw-tab" data-go="4" aria-pressed="false"><span>4</span>Cricket<i></i></button>
+              <button type="button" class="pw-tab" data-go="5" data-ms="16400" aria-pressed="false"><span>5</span>Look around<i></i></button>
             </div>
             <div class="pw-caps" aria-live="off">
               <div class="pw-cap" data-cap="1"><h3>Dead flat means ponding</h3><p>Flat roofs aren't supposed to be flat. With no slope, rain sits in the low spots and wears on the roof day after day.</p></div>
               <div class="pw-cap" data-cap="2"><h3>Tapered boards add slope</h3><p>Insulation boards cut on an angle step down toward the canales. The usual target is a quarter inch of drop for every foot of roof.</p></div>
               <div class="pw-cap" data-cap="3"><h3>Slope gets it to the wall</h3><p>Now the water moves, but it can still get stuck between the canales with nowhere to go.</p></div>
               <div class="pw-cap" data-cap="4"><h3>A cricket finishes the job</h3><p>This raised wedge splits the water and sends it to both canales. The rain leaves, and the roof dries out.</p></div>
+              <div class="pw-cap" data-cap="5"><h3>It stays below the wall</h3><p>The parapet stays taller than the cricket all the way around, so on a home like this you won't see it from the street. Drag the house and look for yourself.</p></div>
             </div>
             <button type="button" class="pw-replay" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5M4.6 15a8 8 0 1 0 .9-8.3L4 10"/></svg> Watch it again</button>
             <p class="pw-note">Slope is drawn steeper than real life so you can see it.</p>

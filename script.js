@@ -197,12 +197,13 @@
     var again = pw.querySelector('.pw-replay');
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var last = tabs.length, timer = null, left = 0, since = 0, step = 1, auto = false, seen = false;
-    var time = function (n) { return n < 5 ? 6200 : 5200; };
+    var time = function (n) { return +tabs[n - 1].getAttribute('data-ms') || (n < 5 ? 6200 : 5200); };
     var show = function (n) {
       step = n;
       pw.setAttribute('data-step', n);
       Array.prototype.forEach.call(tabs, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-go') === n ? 'true' : 'false'); });
       Array.prototype.forEach.call(caps, function (c) { c.classList.toggle('is-on', +c.getAttribute('data-cap') === n); });
+      pw.dispatchEvent(new CustomEvent('lessonstep', { detail: n }));
     };
     var restart = function (n) { pw.setAttribute('data-step', '0'); pw.getBoundingClientRect(); show(n); };
     var stop = function () { auto = false; clearTimeout(timer); pw.classList.remove('is-auto'); again.hidden = still; };
@@ -242,6 +243,134 @@
       }, { threshold: 0.3 }).observe(pw.querySelector('.pw-stage'));
     }
   });
+
+  /* ------------ Drainage lesson, last step: the house in 3D. Turns once on its own, then drag it ------------ */
+  var spin = document.getElementById('drSpin');
+  if (spin && spin.getContext) {
+    var house = document.getElementById('drainage'), cx = spin.getContext('2d');
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var U = 300, V = 212, W = 62, E = 9, CAN = [78, 222], START = Math.PI / 4;
+    var yaw = START, solid = 1, zoom = 0.9, t0 = null, turned = 0, before = 0, live = false, held = null, dash = 0, sn, cs, unit;
+    var hgt = function (v) { return 4 + 36 * (1 - v / V); };
+    var pt = function (p) {
+      var u = p[0] - 150, v = p[1] - 106, k = 1.2247 * zoom, ease = (1 - zoom) / 0.1;
+      return [(229.7 + ease * 0.3 + k * (u * cs - v * sn)) * unit, (224 - ease * 14 + k * 0.5774 * (u * sn + v * cs) - p[2] * zoom) * unit];
+    };
+    var trace = function (ps) { cx.beginPath(); ps.forEach(function (p, i) { var q = pt(p); if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); };
+    var face = function (ps, fill, edge, a) { trace(ps); cx.closePath(); cx.globalAlpha = a === undefined ? 1 : a; cx.fillStyle = fill; cx.fill(); if (edge) { cx.strokeStyle = edge; cx.lineWidth = unit; cx.stroke(); } cx.globalAlpha = 1; };
+    var line = function (ps, color, w, d) { trace(ps); cx.strokeStyle = color; cx.lineWidth = w * unit; cx.lineCap = 'round'; cx.setLineDash(d ? [d[0] * unit, d[1] * unit] : []); cx.lineDashOffset = d ? -dash * unit : 0; cx.stroke(); cx.setLineDash([]); };
+    /* Walls catch more or less light as they turn */
+    var lit = function (nu, nv, lo, hi) { var k = 0.5 + 0.5 * (nu * cs - nv * sn); return 'rgb(' + lo.map(function (c, i) { return Math.round(c + (hi[i] - c) * k); }).join(',') + ')'; };
+    var near = function (nu, nv) { return nu * sn + nv * cs; };
+    var tag = function (p, text, dx, dy, a) {
+      if (a <= 0) return;
+      var q = pt(p), x = q[0] + dx * unit, y = q[1] + dy * unit;
+      cx.globalAlpha = a; cx.font = '600 ' + 15 * unit + 'px Inter, sans-serif';
+      var w = cx.measureText(text).width / 2 + 10 * unit;
+      x = Math.max(w + 3 * unit, Math.min(460 * unit - w - 3 * unit, x)); y = Math.max(28 * unit, y); if (dy > 0) y += 20 * unit;
+      cx.strokeStyle = '#F0C8C2'; cx.lineWidth = 1.4 * unit; cx.beginPath(); cx.moveTo(q[0], q[1]); cx.lineTo(x, dy > 0 ? y - 24 * unit : y); cx.stroke();
+      cx.fillStyle = '#F0C8C2'; cx.beginPath(); cx.arc(q[0], q[1], 3 * unit, 0, 7); cx.fill();
+      cx.fillStyle = '#1C1A18'; cx.fillRect(x - w, y - 24 * unit, w * 2, 26 * unit); cx.strokeStyle = 'rgba(240,200,194,.55)'; cx.lineWidth = unit; cx.strokeRect(x - w, y - 24 * unit, w * 2, 26 * unit);
+      cx.fillStyle = '#F4F0E8'; cx.textAlign = 'center'; cx.fillText(text, x, y - 6 * unit); cx.globalAlpha = 1;
+    };
+    var spout = function (c) {
+      var L = V + E + 26, fall = pt([c, L, 0]);
+      face([[c - 9, V, 2], [c + 9, V, 2], [c + 9, L, -1], [c - 9, L, -1]], '#8F877A');
+      line([[c, V, 4], [c, L, 1]], '#A9D6E6', 6, [10, 6]);
+      [[-9, near(-1, 0)], [9, near(1, 0)]].sort(function (a, b) { return a[1] - b[1]; }).forEach(function (s, i) { face([[c + s[0], V, 13], [c + s[0], L, 10], [c + s[0], L, -1], [c + s[0], V, 2]], i ? '#D8D2C8' : '#A39A8C'); });
+      cx.strokeStyle = '#8FC3D6'; cx.globalAlpha = 0.85; cx.lineWidth = 5.5 * unit; cx.setLineDash([9 * unit, 5 * unit]); cx.lineDashOffset = -dash * unit;
+      cx.beginPath(); cx.moveTo(fall[0], fall[1]); cx.lineTo(fall[0], fall[1] + 74 * zoom * unit); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+    };
+    var opening = function (f, a, b) {
+      face([f(a, -24), f(b, -24), f(b, -52), f(a, -52)], '#2A2724', 'rgba(244,240,232,.75)');
+      line([f((a + b) / 2, -24), f((a + b) / 2, -52)], 'rgba(244,240,232,.6)', 1.2);
+    };
+    var SIDES = [
+      { n: [0, 1], a: [-E, V + E], b: [U + E, V + E], ia: [0, V], ib: [U, V], at: function (p, z) { return [p, V + E, z]; }, w: [[4, 32], [126, 160], [256, 286]] },
+      { n: [1, 0], a: [U + E, V + E], b: [U + E, -E], ia: [U, V], ib: [U, 0], at: function (p, z) { return [U + E, p, z]; }, w: [[40, 74], [138, 172]] },
+      { n: [0, -1], a: [U + E, -E], b: [-E, -E], ia: [U, 0], ib: [0, 0], at: function (p, z) { return [p, -E, z]; }, w: [[34, 68], [133, 167], [232, 266]] },
+      { n: [-1, 0], a: [-E, -E], b: [-E, V + E], ia: [0, 0], ib: [0, V], at: function (p, z) { return [-E, p, z]; }, w: [[40, 74], [138, 172]] }
+    ];
+    var z = function (p, h) { return [p[0], p[1], h]; };
+    var drawHouse = function () {
+      var box = spin.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!box.width) return;
+      if (spin.width !== Math.round(box.width * dpr)) { spin.width = Math.round(box.width * dpr); spin.height = Math.round(box.height * dpr); }
+      unit = spin.width / 460; sn = Math.sin(yaw); cs = Math.cos(yaw);
+      cx.clearRect(0, 0, spin.width, spin.height);
+      var g = pt([150, 106, -72]), sh = cx.createRadialGradient(0, 0, 0, 0, 0, 226 * unit);
+      sh.addColorStop(0, 'rgba(0,0,0,.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.save(); cx.translate(g[0], g[1]); cx.scale(1, 0.55); cx.fillStyle = sh; cx.fillRect(-230 * unit, -230 * unit, 460 * unit, 460 * unit); cx.restore();
+      var front = near(0, 1), crick = [96, 204];
+      if (front <= 0) CAN.forEach(spout);
+      SIDES.forEach(function (s) {
+        if (near(s.n[0], s.n[1]) >= 0) return;
+        face([z(s.ia, W), z(s.ib, W), z(s.ib, 0), z(s.ia, 0)], lit(-s.n[0], -s.n[1], [158, 112, 88], [214, 168, 144]));
+      });
+      /* roof, cricket, water */
+      var hi = pt([150, 0, 40]), lo = pt([150, V, 4]), gr = cx.createLinearGradient(hi[0], hi[1], lo[0], lo[1]);
+      gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(0.55, '#ECE6DB'); gr.addColorStop(1, '#C9C0B2');
+      face([[0, 0, 40], [U, 0, 40], [U, V, 4], [0, V, 4]], gr);
+      [53, 106, 159].forEach(function (v) { line([[0, v, hgt(v)], [U, v, hgt(v)]], 'rgba(107,100,92,.3)', 1); });
+      if (front < 0) CAN.forEach(function (c) { face([[c - 10, V, 18], [c + 10, V, 18], [c + 10, V, 4], [c - 10, V, 4]], '#17120F', '#D8D2C8'); });
+      [[24, 0], [62, 0], [238, 1], [276, 1]].forEach(function (f) { line([[f[0], 14, hgt(14)], [f[0], 110, hgt(110)], [(f[0] + CAN[f[1]]) / 2, 170, hgt(170)], [CAN[f[1]], V, 5]], '#4F93AD', 3.2, [7, 15]); });
+      [[100, 0, 108], [136, 0, 122], [164, 1, 178], [200, 1, 192]].forEach(function (f) { line([[f[0], 14, hgt(14)], [f[0], 96, hgt(96)], [f[2], V - 72, hgt(V - 72)], [(f[2] + CAN[f[1]]) / 2, V - 24, hgt(V - 24)], [CAN[f[1]], V, 5]], '#4F93AD', 3.2, [7, 15]); });
+      var R = [150, V, 28], T = [150, V - 74, hgt(V - 74)];
+      crick.map(function (u, i) { return { p: [[u, V, 4], R, T], d: (u - 150) * sn, f: i ? '#D99A92' : '#F0C8C2' }; }).sort(function (a, b) { return a.d - b.d; }).forEach(function (f) { face(f.p, f.f, '#974930'); });
+      line([R, T], 'rgba(255,255,255,.7)', 1.5);
+      /* near walls go solid so you can see what they hide */
+      SIDES.forEach(function (s) {
+        if (near(s.n[0], s.n[1]) < 0) return;
+        var c = lit(s.n[0], s.n[1], [160, 112, 88], [222, 178, 154]);
+        if (solid < 1) {
+          face([z(s.a, 0), z(s.b, 0), z(s.b, -72), z(s.a, -72)], c);
+          face([z(s.a, W), z(s.b, W), z(s.b, 0), z(s.a, 0)], c, null, 0.14 + 0.86 * solid);
+        } else face([z(s.a, W), z(s.b, W), z(s.b, -72), z(s.a, -72)], c, c);
+        s.w.forEach(function (w) { opening(s.at, w[0], w[1]); });
+      });
+      SIDES.forEach(function (s) { face([z(s.a, W), z(s.b, W), z(s.ib, W), z(s.ia, W)], '#E9C6B1', '#F1D8C8', near(s.n[0], s.n[1]) < 0 ? 1 : 0.34 + 0.66 * solid); });
+      if (front > 0) CAN.forEach(spout);
+      var seen = Math.max(0, Math.min(1, (-front - 0.25) * 4)) * solid;
+      tag([150, V + E, W], 'Top of parapet', 0, -22, seen);
+      tag([150, V - 34, hgt(V - 34) + 12], 'Cricket', 0, 66, seen);
+    };
+    var tick = function (now) {
+      if (!live) return;
+      requestAnimationFrame(tick);
+      var dt = before ? Math.min(60, now - before) : 16; before = now;
+      if (house.classList.contains('is-off')) return;
+      if (!calm) dash += dt * 0.024;
+      if (t0 !== null) {
+        turned += dt;
+        var a = Math.max(0, Math.min(1, (turned - 450) / 900)), k = Math.max(0, Math.min(1, (turned - 1100) / 15000));
+        solid = a; zoom = 1 - 0.1 * a * (2 - a);
+        /* eases in and out, and lingers halfway, where the cricket sits against the far wall */
+        var m = k < 0.1 ? k * k / 0.18 : k > 0.9 ? 1 - (1 - k) * (1 - k) / 0.18 : (k - 0.05) / 0.9;
+        yaw = START + Math.PI * 2 * m + 0.6 * Math.sin(Math.PI * 2 * m);
+        if (k >= 1) t0 = null;
+      }
+      drawHouse();
+    };
+    house.addEventListener('lessonstep', function (e) {
+      if (e.detail !== 5) { live = false; return; }
+      before = 0; turned = 0; held = null;
+      if (calm) { t0 = null; solid = 1; zoom = 0.9; yaw = START + Math.PI; } else { t0 = 1; solid = 0; zoom = 1; yaw = START; }
+      if (!live) { live = true; requestAnimationFrame(tick); }
+      if (spin.getBoundingClientRect().width) drawHouse();
+    });
+    var grab = function () { t0 = null; solid = 1; zoom = 0.9; house.classList.add('is-turned'); };
+    spin.addEventListener('pointerdown', function (e) { held = e.clientX; spin.setPointerCapture(e.pointerId); });
+    spin.addEventListener('pointermove', function (e) {
+      if (held === null) return;
+      if (t0 !== null && Math.abs(e.clientX - held) < 4) return;
+      grab(); yaw -= (e.clientX - held) * 0.011; held = e.clientX;
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { spin.addEventListener(n, function () { held = null; }); });
+    spin.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); grab(); yaw += e.key === 'ArrowLeft' ? 0.2 : -0.2;
+    });
+  }
 
   /* ------------ Before / after slider ------------ */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
