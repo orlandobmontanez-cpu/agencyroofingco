@@ -1359,3 +1359,20 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .pond-photo figcaption { max-width: 62ch; padding-top: 14px; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .pond-photo figcaption b { color: var(--ink); }
 @media (max-width: 480px) { .pond-tag { padding: 3px 7px; font-size: 12px; } }
+.pond-fact { max-width: 62ch; margin: 14px 0 0; padding-left: 16px; border-left: 3px solid var(--copper); font-size: 16px; line-height: 1.6; color: var(--muted); }
+.pond-fact b { color: var(--ink); }
+
+/* LEAK TRACKING (Roof Leak Repair) */
+.heat-pair { display: grid; gap: clamp(20px, 2.4vw, 28px); }
+.heat-pair figure { margin: 0; }
+.heat-pair figcaption { padding-top: 12px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.heat-tag { left: 12px; bottom: 12px; transform: none; }
+.heat-tag.is-wet { background: var(--copper); border-color: var(--copper); }
+.parapet-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.parapet-key li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; }
+.parapet-key li > span { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--stone-2); display: grid; place-items: center; font: 400 19px var(--f-display); }
+.parapet-key h3 { margin: 4px 0 6px; font: 400 22px/1.1 var(--f-display); text-transform: uppercase; }
+.parapet-key p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.heat-steps { margin-top: clamp(32px, 4vw, 52px); }
+.heat-note { margin: 26px 0 0; font-size: 14.5px; color: var(--muted); }
+@media (min-width: 700px) { .heat-pair, .heat-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .heat-steps { gap: 30px 40px; } }
