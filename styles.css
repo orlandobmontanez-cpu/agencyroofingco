@@ -1399,3 +1399,52 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 @keyframes coGone { from { opacity: 1; } to { opacity: 0; } }
 @keyframes coRefuse { 0% { opacity: 0; transform: translateY(-46px); } 22% { opacity: 1; } 45% { transform: translateY(38px); } 58% { transform: translateY(-8px); } 68%, 100% { opacity: 1; transform: none; } }
 @keyframes coSweep { 0% { opacity: 0; transform: none; } 6%, 92% { opacity: 1; } 100% { opacity: 0; transform: translate(164.5px, 95px); } }
+
+/* MOLE RUNS (Roof Coatings, inside the FAQ): 1 hot day, 2 cold night, 3 years, 4 cut out */
+.faq-item .mr { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin: 0 0 26px; }
+.mr .pw-side { padding: 14px 16px 18px; }
+.mr .pw-cap h3 { font-size: 22px; }
+.mr :is(.mr-sun, .mr-moon, .mr-heat, .mr-cut, .mr-new, .mr-coat, .mr-tag) { opacity: 0; transition: opacity 0.5s; }
+.mr[data-step="1"] :is(.mr-sun, .mr-heat, .g1), .mr[data-step="2"] :is(.mr-moon, .g2), .mr[data-step="3"] :is(.mr-sun, .g3), .mr[data-step="4"] :is(.mr-sun, .mr-new, .mr-coat, .g4) { opacity: 1; }
+.mr-bump { transform-origin: 96px 165px; }
+.mr-gap { transform-origin: 96px 165px; }
+.mr-bump path { vector-effect: non-scaling-stroke; }
+.mr-air { fill: #d9714f; fill-opacity: 0.55; transition: fill 1s; }
+.mr[data-step="2"] .mr-air { fill: #5f93a8; }
+.mr[data-step="1"] .mr-bump { transform: scale(0.34, 0.75); }
+.mr[data-step="2"] .mr-bump { transform: scale(0.34, 0.35); }
+.mr[data-step="3"] .mr-bump { transform: scale(1, 0.8); }
+.mr:is([data-step="1"], [data-step="2"]) .mr-gap { transform: scale(0.34, 1); }
+.mr[data-step="4"] :is(.mr-bump, .mr-gap) { opacity: 0; }
+.mr-tag rect { fill: var(--ink); stroke: rgba(240, 200, 194, 0.55); }
+.mr-tag text { fill: var(--stone-2); font: 600 15px var(--f-body); text-anchor: middle; }
+.mr-tag path { stroke: #d98f84; stroke-width: 1.8; }
+@media (prefers-reduced-motion: no-preference) {
+  .mr[data-step="1"] .mr-bump { animation: mrUp 3.2s 0.6s ease-in-out both; }
+  .mr[data-step="1"] .mr-gap { animation: pwShow 0.6s 0.8s both; }
+  .mr[data-step="1"] .g1 { animation: pwShow 0.5s 3.4s both; }
+  .mr-heat path { stroke-dasharray: 5 7; animation: pwFlow 1.1s linear infinite; }
+  .mr[data-step="2"] .mr-bump { animation: mrDown 3s 0.5s ease-in-out both; }
+  .mr[data-step="2"] .g2 { transition-delay: 3s; }
+  .mr[data-step="3"] .mr-bump { animation: mrYears 5s 0.2s ease-in-out both; }
+  .mr[data-step="3"] .mr-gap { animation: mrWide 5s 0.2s ease-in-out both; }
+  .mr[data-step="3"] .mr-sun { animation: mrDay 5s 0.2s ease-in-out both; }
+  .mr[data-step="3"] .mr-moon { animation: mrNight 5s 0.2s ease-in-out both; }
+  .mr[data-step="3"] .g3 { transition-delay: 4.8s; }
+  .mr[data-step="4"] .mr-cut { animation: mrCut 2.2s 0.2s both; }
+  .mr[data-step="4"] .mr-bump { animation: mrOff 0.8s 1.3s ease-in both; }
+  .mr[data-step="4"] .mr-gap { animation: coGone 0.3s 2.5s both; }
+  .mr[data-step="4"] .mr-new { animation: mrLay 0.9s 2.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .mr[data-step="4"] .mr-coat { transform-origin: 20px 156px; animation: mrRoll 1.5s 3.2s ease-out both; }
+  .mr[data-step="4"] .g4 { transition-delay: 4.6s; }
+}
+@keyframes mrUp { from { transform: scale(0.34, 0); } to { transform: scale(0.34, 0.75); } }
+@keyframes mrDown { from { transform: scale(0.34, 0.75); } to { transform: scale(0.34, 0.35); } }
+@keyframes mrYears { 0% { transform: scale(0.34, 0.35); } 12% { transform: scale(0.34, 0.75); } 24% { transform: scale(0.5, 0.5); } 38% { transform: scale(0.5, 0.85); } 50% { transform: scale(0.68, 0.5); } 64% { transform: scale(0.68, 1); } 76% { transform: scale(0.86, 0.5); } 90% { transform: scale(0.86, 1); } 100% { transform: scale(1, 0.8); } }
+@keyframes mrWide { 0%, 12% { transform: scaleX(0.34); } 24%, 38% { transform: scaleX(0.5); } 50%, 64% { transform: scaleX(0.68); } 76%, 90% { transform: scaleX(0.86); } 100% { transform: none; } }
+@keyframes mrDay { 0%, 4%, 20%, 30%, 46%, 56%, 72%, 82% { opacity: 0; } 6%, 18%, 32%, 44%, 58%, 70%, 84%, 100% { opacity: 1; } }
+@keyframes mrNight { 0%, 22%, 28%, 48%, 54%, 74%, 80% { opacity: 1; } 4%, 20%, 30%, 46%, 56%, 72%, 82%, 100% { opacity: 0; } }
+@keyframes mrCut { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mrOff { from { opacity: 1; transform: scale(1, 0.8); } to { opacity: 0; transform: translateY(-60px) scale(1, 0.8); } }
+@keyframes mrLay { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
+@keyframes mrRoll { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
