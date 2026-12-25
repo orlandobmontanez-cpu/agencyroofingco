@@ -158,7 +158,7 @@ The script is `/tmp/arc_music/addsel.applescript "<playlist name>"`, looped by `
 1. Export the new songs' file paths (4.1).
 2. Run bpm.py on them (4.6).
 3. Write the BPMs back.
-4. Map their genres with the same merge table (`/tmp/arc_music/tidy.py`).
+4. Map their genres with the same merge table (`~/Music/claude-music-tools/tidy.py`).
 
 **More catalog songs:** search the catalog (4.5), then add them with 4.7.
 
@@ -180,10 +180,10 @@ The script is `/tmp/arc_music/addsel.applescript "<playlist name>"`, looped by `
 |---|---|---|
 | Removal and rename backup | `~/Music/Music cleanup backup 2026-12-24.tsv` | Yes |
 | BPM tool | `~/Music/.bpm-tool/` | Yes (delete it to free 300 MB) |
-| All working scripts and data | `/tmp/arc_music/` on the Mac | **No.** macOS clears /tmp on restart. Copy the scripts to `~/Music/claude-music-tools/` to keep them. |
-| This playbook | PDF sent in the Claude chat | Yes |
+| All working scripts and data | `~/Music/claude-music-tools/` (24 files, saved Dec 24) | Yes. The originals in `/tmp/arc_music/` vanish on restart; use this folder. |
+| This playbook | PDF in the Claude chat, Google Doc "Apple Music Remote-Control Playbook", and GitHub repo agencyroofingco (`music-playbook/`) | Yes |
 
-The key scripts in `/tmp/arc_music/` are:
+The key scripts, now in `~/Music/claude-music-tools/` (paths in section 4 say `/tmp/arc_music/`, read them as this folder):
 
 | Script | Purpose | Section |
 |---|---|---|
