@@ -347,13 +347,14 @@
         /* eases in and out, and lingers halfway, where the cricket sits against the far wall */
         var m = k < 0.1 ? k * k / 0.18 : k > 0.9 ? 1 - (1 - k) * (1 - k) / 0.18 : (k - 0.05) / 0.9;
         yaw = START + Math.PI * 2 * m + 0.6 * Math.sin(Math.PI * 2 * m);
-        if (k >= 1) t0 = null;
+        if (k >= 1) { t0 = null; house.classList.add('can-turn'); }
       }
       drawHouse();
     };
     house.addEventListener('lessonstep', function (e) {
       if (e.detail !== 5) { live = false; return; }
       before = 0; turned = 0; held = null;
+      house.classList.toggle('can-turn', calm);
       if (calm) { t0 = null; solid = 1; zoom = 0.9; yaw = START + Math.PI; } else { t0 = 1; solid = 0; zoom = 1; yaw = START; }
       if (!live) { live = true; requestAnimationFrame(tick); }
       if (spin.getBoundingClientRect().width) drawHouse();

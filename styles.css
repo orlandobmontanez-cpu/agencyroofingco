@@ -1318,8 +1318,8 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .dr-spin:focus-visible { outline: 3px solid var(--highlight); outline-offset: -3px; }
 .dr[data-step="5"] .dr-spin { opacity: 1; visibility: visible; transition: opacity 0.35s; }
 .dr[data-step="5"] .dr-box > svg { opacity: 0; transition-delay: 0.35s; }
-.dr-hint { position: absolute; right: 6px; top: 8px; padding: 5px 10px; border-radius: 99px; background: rgba(28, 26, 24, 0.8); color: var(--highlight); font: 600 13px var(--f-body); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
-.dr[data-step="5"] .dr-hint { opacity: 1; transition-delay: 1s; }
+.dr-hint { position: absolute; left: 4px; bottom: 6px; padding: 5px 10px; border-radius: 99px; background: rgba(28, 26, 24, 0.8); color: var(--highlight); font: 600 13px var(--f-body); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.dr[data-step="5"].can-turn .dr-hint { opacity: 1; }
 .dr.is-turned .dr-hint { opacity: 0 !important; }
 .pw-tabs-2 .pw-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .dr-flow { stroke: #4f93ad; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 7 15; }
