@@ -1368,3 +1368,34 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .heat-tag.is-wet { background: var(--copper); border-color: var(--copper); }
 .heat-note { margin: 26px 0 0; font-size: 14.5px; color: var(--muted); }
 @media (min-width: 700px) { .heat-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* COATING LESSON (Roof Coatings): 1 two roofs, 2 no third, 3 wet, 4 prep, 5 coat */
+.co :is(.co-third, .co-wet, .co-fix, .co-seal, .co-tool, .dr-tag) { opacity: 0; transition: opacity 0.6s; }
+.co :is(.co-d, .co-c) { transition: opacity 0.5s; }
+.co .co-c { opacity: 0; }
+.co .dr-tag path { stroke: #d98f84; stroke-width: 1.8; }
+.co .dr-tag circle { fill: var(--copper); stroke: var(--highlight); stroke-width: 1.2; }
+.co-tpo { transition: opacity 0.7s; }
+.co[data-step="1"] .t1, .co[data-step="2"] :is(.co-third, .t2), .co[data-step="3"] :is(.co-wet, .t3), .co[data-step="4"] :is(.co-fix, .t4), .co[data-step="5"] :is(.co-fix, .co-c, .co-seal, .t5) { opacity: 1; }
+.co[data-step="3"] .co-tpo { opacity: 0.3; }
+.co:is([data-step="3"], [data-step="4"], [data-step="5"]) .co-d { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .co[data-step="1"] .co-lay { animation: coDrop 0.8s calc(0.2s + var(--n) * 0.55s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .co[data-step="1"] .co-d { animation: pwShow 0.5s 2.7s both; }
+  .co[data-step="1"] .t1 { animation: pwShow 0.5s 1.5s both; }
+  .co[data-step="1"] .t1 ~ .t1 { animation-delay: 2.7s; }
+  .co[data-step="2"] .co-third { animation: coRefuse 2.6s 0.2s both; }
+  .co[data-step="2"] .t2 { transition-delay: 2.2s; }
+  .co[data-step="3"] .co-wet { animation: pwShow 1.8s 0.8s both; }
+  .co[data-step="3"] .t3 { transition-delay: 2s; }
+  .co[data-step="4"] .co-d { animation: coGone 0.4s calc(0.5s + var(--n) * 0.24s) both; }
+  .co[data-step="4"] .co-wash, .co[data-step="5"] .co-roll { animation: coSweep 2.9s 0.4s linear both; }
+  .co[data-step="4"] .co-fix { transition-delay: 3.4s; }
+  .co[data-step="4"] .t4 { transition-delay: 3.6s; }
+  .co[data-step="5"] .co-c { animation: pwShow 0.3s calc(0.5s + var(--n) * 0.24s) both; }
+  .co[data-step="5"] .co-seal, .co[data-step="5"] .t5 { transition-delay: 3.2s; }
+}
+@keyframes coDrop { from { opacity: 0; transform: translateY(-70px); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes coGone { from { opacity: 1; } to { opacity: 0; } }
+@keyframes coRefuse { 0% { opacity: 0; transform: translateY(-46px); } 22% { opacity: 1; } 45% { transform: translateY(38px); } 58% { transform: translateY(-8px); } 68%, 100% { opacity: 1; transform: none; } }
+@keyframes coSweep { 0% { opacity: 0; transform: none; } 6%, 92% { opacity: 1; } 100% { opacity: 0; transform: translate(164.5px, 95px); } }
