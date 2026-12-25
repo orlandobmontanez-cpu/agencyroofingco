@@ -1352,3 +1352,10 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 @keyframes drFill { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
 @keyframes drDrop { from { opacity: 0; transform: translateY(-90px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes drRise { from { opacity: 0; transform: translateY(-70px); } to { opacity: 1; transform: none; } }
+.pond-photo { margin: 0 0 clamp(28px, 4vw, 48px); }
+.pond-frame { position: relative; overflow: hidden; border-radius: 6px; }
+.pond-frame img { display: block; width: 100%; height: auto; }
+.pond-tag { position: absolute; transform: translate(-50%, -50%); padding: 5px 10px; border: 1px solid rgba(240, 200, 194, 0.6); border-radius: 4px; background: rgba(28, 26, 24, 0.88); color: var(--stone-2); font: 600 14px var(--f-body); white-space: nowrap; }
+.pond-photo figcaption { max-width: 62ch; padding-top: 14px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.pond-photo figcaption b { color: var(--ink); }
+@media (max-width: 480px) { .pond-tag { padding: 3px 7px; font-size: 12px; } }
