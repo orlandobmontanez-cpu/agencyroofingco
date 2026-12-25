@@ -190,6 +190,63 @@
     });
   }
 
+  /* ------------ Parapet lesson: plays through the leaks, or tap one to follow it ------------ */
+  var pw = document.getElementById('parapet');
+  if (pw) {
+    var pwTabs = pw.querySelectorAll('.pw-tab');
+    var pwCaps = pw.querySelectorAll('.pw-cap');
+    var pwAgain = document.getElementById('pwReplay');
+    var pwStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pwTimer = null, pwLeft = 0, pwSince = 0, pwStep = 1, pwAuto = false, pwSeen = false;
+    var pwTime = function (n) { return n < 5 ? 6200 : 5200; };
+    var pwShow = function (n) {
+      pwStep = n;
+      pw.setAttribute('data-step', n);
+      Array.prototype.forEach.call(pwTabs, function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-go') === n ? 'true' : 'false'); });
+      Array.prototype.forEach.call(pwCaps, function (c) { c.classList.toggle('is-on', +c.getAttribute('data-cap') === n); });
+    };
+    var pwStop = function () { pwAuto = false; clearTimeout(pwTimer); pw.classList.remove('is-auto'); pwAgain.hidden = pwStill; };
+    var pwWait = function (ms) { pwLeft = ms; pwSince = Date.now(); clearTimeout(pwTimer); pwTimer = setTimeout(pwNext, ms); };
+    var pwNext = function () {
+      if (pwStep >= 6) { pwStop(); return; }
+      pwShow(pwStep + 1);
+      pw.style.setProperty('--dur', pwTime(pwStep) + 'ms');
+      pwWait(pwTime(pwStep));
+    };
+    var pwPlay = function () {
+      pw.setAttribute('data-step', '0');
+      pw.getBoundingClientRect();
+      pwAuto = true; pwAgain.hidden = true;
+      pw.style.setProperty('--dur', pwTime(1) + 'ms');
+      pw.classList.add('is-auto');
+      pwShow(1); pwWait(pwTime(1));
+    };
+    pw.classList.add('is-live');
+    pwShow(1);
+    pw.addEventListener('click', function (e) {
+      var hit = e.target.closest('[data-go]');
+      if (!hit) return;
+      var n = +hit.getAttribute('data-go');
+      pwStop();
+      pw.querySelector('.pw-caps').setAttribute('aria-live', 'polite');
+      pw.setAttribute('data-step', '0'); pw.getBoundingClientRect();
+      pwShow(n);
+    });
+    pwAgain.addEventListener('click', pwPlay);
+    if (!pwStill && 'IntersectionObserver' in window) {
+      pw.setAttribute('data-step', '0');
+      /* Starts when the drawing is on screen, rests while it isn't */
+      new IntersectionObserver(function (es) {
+        var on = es[es.length - 1].isIntersecting;
+        pw.classList.toggle('is-off', !on);
+        if (on && !pwSeen) { pwSeen = true; pwPlay(); return; }
+        if (!pwAuto) return;
+        if (on) pwWait(pwLeft);
+        else { clearTimeout(pwTimer); pwLeft = Math.max(400, pwLeft - (Date.now() - pwSince)); }
+      }, { threshold: 0.3 }).observe(pw.querySelector('.pw-stage'));
+    }
+  }
+
   /* ------------ Before / after slider ------------ */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var compare = document.getElementById('compare');

@@ -99,7 +99,7 @@
           "name": "Do you repair stucco?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We handle the roofing side: flashing, caps, canales and the roof where it meets the wall. When stucco is the problem, we'll tell you and point you to someone we trust."
+            "text": "We handle the roofing side: flashing, caps, canales and the roof where it meets the wall. When stucco is the problem, we'll tell you and bring in a stucco contractor we trust."
           }
         },
         {
@@ -252,31 +252,191 @@
         <div class="section-header">
           <span class="section-eyebrow">Where the Water Gets In</span>
           <h2 class="section-title">Four places<br/><em>a parapet leaks.</em></h2>
-          <p class="section-lede">A cutaway of the wall around a flat roof. Most parapet leaks start at one of these four spots, and sometimes at more than one.</p>
+          <p class="section-lede">Watch where the rain goes, or tap a number to follow one leak from the roof to the stain inside.</p>
         </div>
-        <div class="parapet-fig">
-          <svg class="parapet-svg" viewBox="0 0 640 470" role="img" aria-labelledby="pwT"><title id="pwT">Cutaway of a parapet wall and flat roof with four numbered places where water gets in: the cap, the stucco, the flashing and the canale</title>
-            <defs><pattern id="pwH" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#a8a094" stroke-width="1.4"/></pattern></defs>
-            <rect x="222" y="296" width="400" height="44" fill="#F0C8C2"/><rect x="222" y="340" width="400" height="20" fill="#a8a094"/>
-            <g fill="#C97E78" opacity=".55"><rect x="290" y="360" width="26" height="74"/><rect x="420" y="360" width="26" height="74"/><rect x="550" y="360" width="26" height="74"/></g>
-            <rect x="136" y="96" width="72" height="348" fill="#F4F0E8"/><rect x="136" y="96" width="72" height="348" fill="url(#pwH)"/>
-            <rect x="122" y="96" width="14" height="348" fill="#C97E78"/><rect x="208" y="96" width="14" height="200" fill="#C97E78"/>
-            <path d="M112 96 V84 Q112 70 128 70 H216 Q232 70 232 84 V96 Z" fill="#974930"/>
-            <path d="M168 70 l6 9 -7 8 5 9" fill="none" stroke="#F4F0E8" stroke-width="3"/>
-            <path d="M222 140 l-7 12 6 10 -8 14" fill="none" stroke="#1C1A18" stroke-width="2.6"/>
-            <path d="M622 292 H250 Q226 292 226 268 V212" fill="none" stroke="#1C1A18" stroke-width="8" stroke-linejoin="round"/>
-            <path d="M226 212 Q229 200 240 197" fill="none" stroke="#1C1A18" stroke-width="8" stroke-linecap="round"/>
-            <path d="M232 268 H122 L58 280 V296 L122 288 H226 Z" fill="#6b645c"/><path d="M232 268 H122 L58 280" fill="none" stroke="#1C1A18" stroke-width="3"/>
-            <g fill="#974930"><path d="M50 306 q8 12 0 18 q-8 -6 0 -18z"/><path d="M50 336 q8 12 0 18 q-8 -6 0 -18z"/></g>
-            <g class="pw-dots"><g><circle cx="172" cy="38" r="21"/><text x="172" y="46">1</text></g><g><circle cx="264" cy="146" r="21"/><text x="264" y="154">2</text></g><g><circle cx="282" cy="214" r="21"/><text x="282" y="222">3</text></g><g><circle cx="62" cy="244" r="21"/><text x="62" y="252">4</text></g></g>
-            <g class="pw-lab"><text x="440" y="274">Flat roof</text><text x="440" y="326">Insulation</text></g>
-          </svg>
-          <ol class="parapet-key">
-            <li><span>1</span><div><h3>The Cap</h3><p>The top of the wall takes the most sun and rain. Once it cracks, water runs straight down inside.</p></div></li>
-            <li><span>2</span><div><h3>The Stucco</h3><p>Cracks on the roof side of the wall let water in behind the roofing.</p></div></li>
-            <li><span>3</span><div><h3>The Flashing</h3><p>Where the roof turns up the wall. If the edge pulls loose, water slips behind it.</p></div></li>
-            <li><span>4</span><div><h3>The Canale</h3><p>The spout that drains the roof through the wall. Failed seals or a clog send water into the wall instead.</p></div></li>
-          </ol>
+        <div class="pw" id="parapet" data-step="1">
+          <div class="pw-stage">
+<svg id="pwScene" viewBox="0 0 460 484" fill="none" role="img" aria-label="Cutaway of a parapet wall on a flat roof. Water gets in at a cracked cap, cracked stucco, loose flashing or a clogged canale, runs down inside the wall, and shows up as a stain indoors."><defs><linearGradient id="pwMem" gradientUnits="userSpaceOnUse" x1="204" y1="199" x2="344" y2="390"><stop offset="0" stop-color="#CDC5B8"/><stop offset="0.45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8D0C3"/></linearGradient><linearGradient id="pwStu" gradientUnits="userSpaceOnUse" x1="204" y1="99" x2="109" y2="254"><stop offset="0" stop-color="#E2B9A0"/><stop offset="0.6" stop-color="#CE9E84"/><stop offset="1" stop-color="#B98468"/></linearGradient><linearGradient id="pwCore" gradientUnits="userSpaceOnUse" x1="69" y1="131" x2="109" y2="444"><stop offset="0" stop-color="#A89E90"/><stop offset="0.55" stop-color="#8B8174"/><stop offset="1" stop-color="#4B443D"/></linearGradient><linearGradient id="pwIn" gradientUnits="userSpaceOnUse" x1="204" y1="279" x2="109" y2="444"><stop offset="0" stop-color="#D9D2C6"/><stop offset="0.55" stop-color="#CFC6B8"/><stop offset="1" stop-color="#5B534B"/></linearGradient><linearGradient id="pwCap" gradientUnits="userSpaceOnUse" x1="69" y1="119" x2="204" y2="87"><stop offset="0" stop-color="#C4694A"/><stop offset="0.5" stop-color="#E79C80"/><stop offset="1" stop-color="#B65C3F"/></linearGradient><linearGradient id="pwIns" gradientUnits="userSpaceOnUse" x1="109" y1="260" x2="344" y2="422"><stop offset="0" stop-color="#C48478"/><stop offset="1" stop-color="#E3B4AA"/></linearGradient><linearGradient id="pwDeck" gradientUnits="userSpaceOnUse" x1="109" y1="286" x2="344" y2="434"><stop offset="0" stop-color="#5A3825"/><stop offset="1" stop-color="#8A5C42"/></linearGradient><linearGradient id="pwMet" gradientUnits="userSpaceOnUse" x1="22" y1="198" x2="39" y2="174"><stop offset="0" stop-color="#7E766B"/><stop offset="0.5" stop-color="#E6E0D5"/><stop offset="1" stop-color="#A39A8C"/></linearGradient><radialGradient id="pwFloor"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="pwStain"><stop offset="0" stop-color="#8A5A34" stop-opacity=".75"/><stop offset=".7" stop-color="#8A5A34" stop-opacity=".5"/><stop offset=".86" stop-color="#6E4424" stop-opacity=".75"/><stop offset="1" stop-color="#6E4424" stop-opacity="0"/></radialGradient></defs>
+<g class="pw-cam">
+<ellipse cx="236" cy="420" rx="215" ry="70" fill="url(#pwFloor)"/>
+<polygon points="203.8,259.0 108.6,314.0 108.6,444.0 203.8,389.0" fill="url(#pwIn)"/>
+<g class="pw-stain" style="transform-origin:131.1px 323.0px"><g transform="matrix(-.866 .5 0 1 131.1 357.0)"><path d="M-30 -40C-24 -46 26 -46 40 -38C46 -20 40 -8 34 6C30 20 18 16 12 28C6 40 -4 42 -9 30C-14 18 -24 20 -28 6C-34 -8 -36 -28 -30 -40Z" fill="#9A6A3E" fill-opacity=".5" stroke="#6E4424" stroke-opacity=".7" stroke-width="2.4"/><path d="M-30 -40C-24 -46 26 -46 40 -38C46 -20 40 -8 34 6C30 20 18 16 12 28C6 40 -4 42 -9 30C-14 18 -24 20 -28 6C-34 -8 -36 -28 -30 -40Z" transform="translate(1 -8) scale(.66)" fill="#6E4424" fill-opacity=".38"/></g></g>
+<polygon points="91.3,222.0 37.6,196.6 20.2,206.6 73.9,232.0" fill="#8F877A"/><polygon points="91.3,209.0 37.6,183.6 37.6,196.6 91.3,222.0" fill="#B9B1A4"/><g class="pw-run"><path class="pw-flow" d="M87.8 225.0Q56.6 211.0 42.8 205.0L28.9 199.0" pathLength="100"/></g><polygon points="73.9,219.0 20.2,193.6 20.2,206.6 73.9,232.0" fill="url(#pwMet)"/><path d="M73.9 219.0L20.2 193.6" stroke="#fff" stroke-opacity=".6"/>
+<g class="pw-run"><path class="pw-fall" d="M28.9 201.0q-7 6 -8 30v134" pathLength="100"/></g>
+<polygon points="203.8,199.0 439.4,335.0 344.1,390.0 108.6,254.0" fill="url(#pwMem)"/>
+<path d="M174.4 219.0L407.3 353.5" stroke="#6B645C" stroke-opacity=".4"/>
+<path d="M173.0 219.8L406.0 354.3" stroke="#fff" stroke-opacity=".8"/>
+<path d="M142.3 237.5L375.3 372.0" stroke="#6B645C" stroke-opacity=".4"/>
+<path d="M141.0 238.3L373.9 372.8" stroke="#fff" stroke-opacity=".8"/>
+<polygon points="203.8,199.0 229.8,214.0 134.6,269.0 108.6,254.0" fill="#1C0F09" fill-opacity=".10"/>
+<polygon points="203.8,199.0 216.0,206.0 120.7,261.0 108.6,254.0" fill="#1C0F09" fill-opacity=".10"/>
+<polygon points="108.6,254.0 344.1,390.0 344.1,396.0 108.6,260.0" fill="#F4F0E8"/>
+<polygon points="439.4,335.0 344.1,390.0 344.1,396.0 439.4,341.0" fill="#C9C2B6"/>
+<polygon points="108.6,260.0 344.1,396.0 344.1,422.0 108.6,286.0" fill="url(#pwIns)"/>
+<polygon points="439.4,341.0 344.1,396.0 344.1,422.0 439.4,367.0" fill="#A9685F"/>
+<polygon points="108.6,286.0 344.1,422.0 344.1,434.0 108.6,298.0" fill="url(#pwDeck)"/>
+<polygon points="439.4,367.0 344.1,422.0 344.1,434.0 439.4,379.0" fill="#4A2D1C"/>
+<polygon points="108.6,298.0 344.1,434.0 344.1,462.0 108.6,326.0" fill="#17120F"/>
+<polygon points="439.4,379.0 344.1,434.0 344.1,462.0 439.4,407.0" fill="#120E0B"/>
+<polygon points="131.1,311.0 142.3,317.5 142.3,345.5 131.1,339.0" fill="#8A5C42"/>
+<polygon points="139.8,316.0 142.3,317.5 142.3,345.5 139.8,344.0" fill="#5A3825"/>
+<polygon points="190.0,345.0 201.2,351.5 201.2,379.5 190.0,373.0" fill="#8A5C42"/>
+<polygon points="198.6,350.0 201.2,351.5 201.2,379.5 198.6,378.0" fill="#5A3825"/>
+<polygon points="248.9,379.0 260.1,385.5 260.1,413.5 248.9,407.0" fill="#8A5C42"/>
+<polygon points="257.5,384.0 260.1,385.5 260.1,413.5 257.5,412.0" fill="#5A3825"/>
+<polygon points="307.8,413.0 319.0,419.5 319.0,447.5 307.8,441.0" fill="#8A5C42"/>
+<polygon points="316.4,418.0 319.0,419.5 319.0,447.5 316.4,446.0" fill="#5A3825"/>
+<polygon points="108.6,326.0 344.1,462.0 344.1,470.0 108.6,334.0" fill="#D9D2C6"/>
+<polygon points="439.4,407.0 344.1,462.0 344.1,470.0 439.4,415.0" fill="#A8A094"/>
+<path d="M108.6 260.0L344.1 396.0L439.4 341.0" stroke="#1C0F09" stroke-opacity=".35" stroke-width=".8"/>
+<path d="M108.6 286.0L344.1 422.0L439.4 367.0" stroke="#1C0F09" stroke-opacity=".35" stroke-width=".8"/>
+<path d="M108.6 298.0L344.1 434.0L439.4 379.0" stroke="#1C0F09" stroke-opacity=".35" stroke-width=".8"/>
+<path d="M108.6 326.0L344.1 462.0L439.4 407.0" stroke="#1C0F09" stroke-opacity=".35" stroke-width=".8"/>
+<path d="M108.6 254.0L344.1 390.0L439.4 335.0" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+<path d="M168.3 294.5L168.3 320.5" stroke="#6E4038" stroke-opacity=".45"/>
+<path d="M227.2 328.5L227.2 354.5" stroke="#6E4038" stroke-opacity=".45"/>
+<path d="M286.1 362.5L286.1 388.5" stroke="#6E4038" stroke-opacity=".45"/>
+<polygon points="203.8,99.0 108.6,154.0 108.6,254.0 203.8,199.0" fill="url(#pwStu)"/>
+<circle cx="180.0" cy="163.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="158.1" cy="176.6" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="165.1" cy="128.7" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="181.3" cy="139.6" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="131.0" cy="153.2" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="181.9" cy="118.5" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="129.1" cy="187.9" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="175.2" cy="125.6" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="193.4" cy="128.9" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="155.7" cy="173.4" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="176.0" cy="121.0" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="200.6" cy="141.4" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="124.9" cy="173.7" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="163.1" cy="163.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="186.7" cy="148.7" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="193.9" cy="136.2" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="154.5" cy="149.1" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="188.2" cy="128.3" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="164.1" cy="167.2" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="176.4" cy="152.0" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="144.1" cy="179.0" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="192.1" cy="158.5" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="176.2" cy="140.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="190.2" cy="113.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="159.9" cy="178.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="120.5" cy="152.5" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="199.6" cy="142.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="131.4" cy="175.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="174.8" cy="161.6" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="174.9" cy="158.4" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="171.4" cy="173.2" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="160.3" cy="160.8" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="111.4" cy="178.1" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="112.8" cy="185.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="191.0" cy="159.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="147.6" cy="136.0" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="152.0" cy="154.0" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="111.4" cy="201.9" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="131.5" cy="175.0" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="158.2" cy="168.5" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="156.9" cy="170.5" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="178.8" cy="122.3" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="156.3" cy="180.7" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="178.4" cy="141.8" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="163.7" cy="164.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="196.6" cy="110.0" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="112.0" cy="186.7" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="156.7" cy="177.3" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="117.5" cy="174.5" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="170.9" cy="139.2" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="127.9" cy="170.9" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="170.7" cy="153.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="194.5" cy="108.9" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="197.2" cy="111.2" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="132.2" cy="182.1" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="122.9" cy="165.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="150.0" cy="146.5" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="181.6" cy="167.7" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="200.1" cy="110.7" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="165.6" cy="136.3" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="122.2" cy="173.0" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="186.7" cy="132.7" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="118.8" cy="180.8" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="198.2" cy="126.8" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="150.7" cy="172.0" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="197.5" cy="154.4" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="174.5" cy="153.6" r=".7" fill="#fff" fill-opacity=".3"/>
+<circle cx="193.6" cy="132.1" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="182.7" cy="115.4" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<circle cx="180.2" cy="142.9" r=".7" fill="#5A3825" fill-opacity=".3"/>
+<g class="pw-tight"><polygon points="205.6,158.0 110.3,213.0 110.3,255.0 205.6,200.0" fill="#EDE8DF"/><path d="M205.6 158.0L110.3 213.0" stroke="#857D72" stroke-width="3"/><circle cx="198.6" cy="162.0" r="1.3" fill="#1C1A18"/><circle cx="183.9" cy="170.5" r="1.3" fill="#1C1A18"/><circle cx="169.2" cy="179.0" r="1.3" fill="#1C1A18"/><circle cx="154.5" cy="187.5" r="1.3" fill="#1C1A18"/><circle cx="139.8" cy="196.0" r="1.3" fill="#1C1A18"/><circle cx="125.0" cy="204.5" r="1.3" fill="#1C1A18"/></g>
+<g class="pw-peel"><polygon points="204.3,157.2 109.0,212.2 109.0,254.2 204.3,199.2" fill="#5A3825" fill-opacity=".75"/><polygon points="220.3,166.5 125.0,221.5 110.3,255.0 205.6,200.0" fill="#F4F0E8"/><path d="M220.3 166.5L125.0 221.5" stroke="#fff" stroke-width="1.6"/></g>
+<path d="M205.6 200.0L110.3 255.0" stroke="#8F877A" stroke-opacity=".7" stroke-width="1.4"/>
+<polygon points="136.3,222.0 114.6,234.5 114.6,253.5 136.3,241.0" fill="#A39A8C"/>
+<polygon points="133.7,226.5 117.2,236.0 117.2,252.0 133.7,242.5" fill="#17120F"/>
+<path d="M136.3 222.0L114.6 234.5" stroke="#fff" stroke-opacity=".7"/>
+<g class="pw-pool"><polygon points="145.8,235.5 169.2,241.0 186.5,261.0 177.9,276.0 152.7,276.5 112.0,255.0" fill="#7FA3B0" fill-opacity=".62" stroke="#CFE3EA" stroke-opacity=".7" stroke-linejoin="round"/></g>
+<g class="pw-clog"><ellipse cx="136.3" cy="235.6" rx="5.1" ry="1.7" transform="rotate(61 136.3 235.6)" fill="#9A7B45"/><ellipse cx="125.4" cy="247.6" rx="4.5" ry="1.7" transform="rotate(-20 125.4 247.6)" fill="#4F3B22"/><ellipse cx="135.7" cy="251.2" rx="4.3" ry="1.7" transform="rotate(25 135.7 251.2)" fill="#8A6A3A"/><ellipse cx="136.2" cy="238.1" rx="3.8" ry="1.7" transform="rotate(68 136.2 238.1)" fill="#6B4A2B"/><ellipse cx="144.7" cy="241.2" rx="4.3" ry="1.7" transform="rotate(54 144.7 241.2)" fill="#9A7B45"/><ellipse cx="130.9" cy="246.0" rx="3.7" ry="1.7" transform="rotate(-12 130.9 246.0)" fill="#8A6A3A"/><ellipse cx="132.8" cy="246.8" rx="4.5" ry="1.7" transform="rotate(10 132.8 246.8)" fill="#9A7B45"/><ellipse cx="132.2" cy="241.7" rx="4.2" ry="1.7" transform="rotate(42 132.2 241.7)" fill="#9A7B45"/><ellipse cx="135.9" cy="239.4" rx="5.4" ry="1.7" transform="rotate(17 135.9 239.4)" fill="#8A6A3A"/><ellipse cx="128.0" cy="243.5" rx="4.5" ry="1.7" transform="rotate(3 128.0 243.5)" fill="#4F3B22"/><ellipse cx="121.3" cy="244.7" rx="5.1" ry="1.7" transform="rotate(-51 121.3 244.7)" fill="#9A7B45"/><ellipse cx="123.0" cy="252.8" rx="3.9" ry="1.7" transform="rotate(-26 123.0 252.8)" fill="#4F3B22"/><ellipse cx="132.3" cy="247.7" rx="4.8" ry="1.7" transform="rotate(-48 132.3 247.7)" fill="#4F3B22"/><ellipse cx="123.4" cy="256.4" rx="4.4" ry="1.7" transform="rotate(56 123.4 256.4)" fill="#6B4A2B"/><ellipse cx="122.6" cy="256.9" rx="4.6" ry="1.7" transform="rotate(-14 122.6 256.9)" fill="#4F3B22"/><ellipse cx="130.1" cy="244.4" rx="3.6" ry="1.7" transform="rotate(55 130.1 244.4)" fill="#8A6A3A"/><ellipse cx="135.6" cy="241.9" rx="4.5" ry="1.7" transform="rotate(45 135.6 241.9)" fill="#9A7B45"/><ellipse cx="120.2" cy="253.1" rx="4.1" ry="1.7" transform="rotate(-67 120.2 253.1)" fill="#4F3B22"/><ellipse cx="127.1" cy="241.0" rx="4.5" ry="1.7" transform="rotate(23 127.1 241.0)" fill="#9A7B45"/><ellipse cx="132.5" cy="252.8" rx="3.2" ry="1.7" transform="rotate(18 132.5 252.8)" fill="#4F3B22"/><ellipse cx="129.0" cy="250.4" rx="4.5" ry="1.7" transform="rotate(52 129.0 250.4)" fill="#6B4A2B"/><ellipse cx="133.9" cy="241.4" rx="5.3" ry="1.7" transform="rotate(-29 133.9 241.4)" fill="#9A7B45"/><ellipse cx="129.6" cy="248.0" rx="5.3" ry="1.7" transform="rotate(-3 129.6 248.0)" fill="#6B4A2B"/><ellipse cx="139.3" cy="244.8" rx="3.1" ry="1.7" transform="rotate(11 139.3 244.8)" fill="#6B4A2B"/><ellipse cx="137.7" cy="230.6" rx="3.7" ry="1.7" transform="rotate(-26 137.7 230.6)" fill="#8A6A3A"/><ellipse cx="122.0" cy="246.9" rx="4.7" ry="1.7" transform="rotate(23 122.0 246.9)" fill="#6B4A2B"/></g>
+<g class="pw-run"><path class="pw-flow" d="M337.2 306.0Q241.9 281.0 202.1 272.0Q162.3 263.0 144.1 255.5L125.9 248.0" pathLength="100"/><path class="pw-flow pw-b" d="M297.4 349.0Q224.6 311.0 193.4 292.0Q162.3 273.0 143.6 260.8L125.0 248.5" pathLength="100"/><path class="pw-flow pw-c" d="M281.8 258.0Q221.2 253.0 190.8 253.5Q160.5 254.0 144.1 250.5L127.6 247.0" pathLength="100"/></g>
+<polygon points="68.7,131.0 108.6,154.0 108.6,444.0 68.7,421.0" fill="url(#pwCore)"/>
+<path d="M73.9 406.0L103.4 423.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 382.0L103.4 399.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 358.0L103.4 375.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 334.0L103.4 351.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 310.0L103.4 327.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 286.0L103.4 303.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 262.0L103.4 279.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 238.0L103.4 255.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 214.0L103.4 231.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 190.0L103.4 207.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 166.0L103.4 183.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<path d="M73.9 142.0L103.4 159.0" stroke="#CFC6B8" stroke-opacity=".45" stroke-width="1.6"/>
+<polygon points="68.7,131.0 73.9,134.0 73.9,424.0 68.7,421.0" fill="#C08C71"/>
+<polygon points="103.4,151.0 108.6,154.0 108.6,298.0 103.4,295.0" fill="#D9AB92"/>
+<polygon points="104.2,323.5 108.6,326.0 108.6,444.0 104.2,441.5" fill="#EDE8DF"/>
+<path d="M73.9 424.0L73.9 134.0" stroke="#1C0F09" stroke-opacity=".35"/>
+<path d="M103.4 295.0L103.4 151.0" stroke="#1C0F09" stroke-opacity=".35"/>
+<g class="pw-tight"><path d="M120.7 261.0L111.2 254.5L110.3 213.0" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/></g><g class="pw-peel"><path d="M120.7 261.0L111.2 254.5L113.8 237.0L125.0 221.5" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/></g>
+<polygon points="63.5,115.0 113.8,144.0 113.8,157.0 63.5,128.0" fill="#974930"/>
+<polygon points="209.0,89.0 113.8,144.0 113.8,157.0 209.0,102.0" fill="#B65C3F"/>
+<polygon points="158.8,60.0 209.0,89.0 113.8,144.0 63.5,115.0" fill="url(#pwCap)"/>
+<path d="M63.5 115.0L113.8 144.0L209.0 89.0" stroke="#fff" stroke-opacity=".45"/>
+<path d="M165.7 64.0L70.5 119.0" stroke="#fff" stroke-opacity=".25"/>
+<g class="pw-crack1"><path d="M105.1 105.0L105.1 113.0L93.0 117.0L94.7 125.0L86.1 128.0L89.5 136.0L85.2 140.5" stroke="#17120F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="pw-crack2"><path d="M138.0 153.0L131.1 165.0L133.7 171.5L121.6 186.5L116.4 186.5L108.6 198.0" stroke="#17120F" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M121.6 186.5L124.2 195.0" stroke="#17120F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="pw-seal1"><path d="M105.1 105.0L105.1 113.0L93.0 117.0L94.7 125.0L86.1 128.0L88.7 139.5" stroke="#F4F0E8" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="pw-seal2"><path d="M138.0 153.0L131.1 165.0L133.7 171.5L121.6 186.5L111.2 192.5" stroke="#E9C6B1" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="pw-w pw-w1"><path class="pw-wet" d="M86.1 128.0Q87.8 158.0 86.1 174.0Q84.3 190.0 86.9 208.5Q89.5 227.0 87.4 243.8Q85.2 260.5 87.8 280.0Q90.4 299.5 94.3 314.8Q98.2 330.0 102.9 340.8L107.7 351.5" pathLength="100"/><path class="pw-line" d="M86.1 128.0Q87.8 158.0 86.1 174.0Q84.3 190.0 86.9 208.5Q89.5 227.0 87.4 243.8Q85.2 260.5 87.8 280.0Q90.4 299.5 94.3 314.8Q98.2 330.0 102.9 340.8L107.7 351.5" pathLength="100"/><path class="pw-flow" d="M86.1 128.0Q87.8 158.0 86.1 174.0Q84.3 190.0 86.9 208.5Q89.5 227.0 87.4 243.8Q85.2 260.5 87.8 280.0Q90.4 299.5 94.3 314.8Q98.2 330.0 102.9 340.8L107.7 351.5" pathLength="100"/></g>
+<g class="pw-w pw-w2"><path class="pw-wet" d="M107.7 195.5Q100.8 203.5 99.9 216.0Q99.0 228.5 100.3 244.2Q101.6 260.0 99.9 277.0Q98.2 294.0 99.5 310.8Q100.8 327.5 104.2 338.5L107.7 349.5" pathLength="100"/><path class="pw-line" d="M107.7 195.5Q100.8 203.5 99.9 216.0Q99.0 228.5 100.3 244.2Q101.6 260.0 99.9 277.0Q98.2 294.0 99.5 310.8Q100.8 327.5 104.2 338.5L107.7 349.5" pathLength="100"/><path class="pw-flow" d="M107.7 195.5Q100.8 203.5 99.9 216.0Q99.0 228.5 100.3 244.2Q101.6 260.0 99.9 277.0Q98.2 294.0 99.5 310.8Q100.8 327.5 104.2 338.5L107.7 349.5" pathLength="100"/></g>
+<g class="pw-w pw-w3"><path class="pw-wet" d="M116.4 218.5Q111.2 237.5 109.4 246.5Q107.7 255.5 115.1 263.2Q122.4 271.0 134.6 278.5Q146.7 286.0 155.3 296.0Q164.0 306.0 166.6 316.5Q169.2 327.0 170.1 338.5Q170.9 350.0 170.9 360.0L170.9 370.0" pathLength="100"/><path class="pw-line" d="M116.4 218.5Q111.2 237.5 109.4 246.5Q107.7 255.5 115.1 263.2Q122.4 271.0 134.6 278.5Q146.7 286.0 155.3 296.0Q164.0 306.0 166.6 316.5Q169.2 327.0 170.1 338.5Q170.9 350.0 170.9 360.0L170.9 370.0" pathLength="100"/><path class="pw-flow" d="M116.4 218.5Q111.2 237.5 109.4 246.5Q107.7 255.5 115.1 263.2Q122.4 271.0 134.6 278.5Q146.7 286.0 155.3 296.0Q164.0 306.0 166.6 316.5Q169.2 327.0 170.1 338.5Q170.9 350.0 170.9 360.0L170.9 370.0" pathLength="100"/></g>
+<g class="pw-w pw-w4"><path class="pw-wet" d="M106.8 249.0Q93.0 245.0 88.2 247.2Q83.5 249.5 85.2 262.5Q86.9 275.5 84.8 287.2Q82.6 299.0 87.4 313.8Q92.1 328.5 99.9 341.0L107.7 353.5" pathLength="100"/><path class="pw-line" d="M106.8 249.0Q93.0 245.0 88.2 247.2Q83.5 249.5 85.2 262.5Q86.9 275.5 84.8 287.2Q82.6 299.0 87.4 313.8Q92.1 328.5 99.9 341.0L107.7 353.5" pathLength="100"/><path class="pw-flow" d="M106.8 249.0Q93.0 245.0 88.2 247.2Q83.5 249.5 85.2 262.5Q86.9 275.5 84.8 287.2Q82.6 299.0 87.4 313.8Q92.1 328.5 99.9 341.0L107.7 353.5" pathLength="100"/></g>
+<g class="pw-drip"><path d="M170.9 372.0q4.5 7 0 10q-4.5 -3 0 -10z"/><path class="pw-b" d="M170.9 372.0q4.5 7 0 10q-4.5 -3 0 -10z"/></g>
+<g class="pw-ceil"><polygon points="151.9,351.0 191.7,374.0 191.7,382.0 151.9,359.0" fill="#8A5A34" fill-opacity=".85"/></g>
+<circle class="pw-ring" cx="125.9" cy="352.0" r="46"/>
+<g class="pw-rain"><path d="M297 300v12" style="animation-delay:-0.65s"/><path d="M123 116v12" style="animation-delay:-0.63s"/><path d="M159 69v12" style="animation-delay:-1.14s"/><path d="M188 221v12" style="animation-delay:-0.89s"/><path d="M352 310v12" style="animation-delay:-0.50s"/><path d="M264 228v12" style="animation-delay:-1.14s"/><path d="M77 101v12" style="animation-delay:-0.20s"/><path d="M123 116v12" style="animation-delay:-1.07s"/><path d="M168 226v12" style="animation-delay:-0.62s"/><path d="M327 281v12" style="animation-delay:-1.07s"/><path d="M355 349v12" style="animation-delay:-1.20s"/><path d="M368 323v12" style="animation-delay:-1.10s"/><path d="M323 318v12" style="animation-delay:-0.14s"/><path d="M238 302v12" style="animation-delay:-0.40s"/><path d="M247 306v12" style="animation-delay:-0.78s"/><path d="M110 87v12" style="animation-delay:-0.33s"/></g>
+<g class="pw-dot" data-go="1"><circle cx="151.9" cy="70.0" r="24" fill="transparent"/><circle class="d" cx="151.9" cy="70.0" r="14"/><text x="151.9" y="75.6">1</text></g>
+<g class="pw-dot" data-go="2"><circle cx="174.4" cy="144.0" r="24" fill="transparent"/><circle class="d" cx="174.4" cy="144.0" r="14"/><text x="174.4" y="149.6">2</text></g>
+<g class="pw-dot" data-go="3"><circle cx="184.8" cy="194.0" r="24" fill="transparent"/><circle class="d" cx="184.8" cy="194.0" r="14"/><text x="184.8" y="199.6">3</text></g>
+<g class="pw-dot" data-go="4"><circle cx="42.8" cy="176.0" r="24" fill="transparent"/><circle class="d" cx="42.8" cy="176.0" r="14"/><text x="42.8" y="181.6">4</text></g>
+<g class="pw-lab"><text x="152" y="455">Inside the house</text><text x="6" y="414">Outside</text></g></g></svg>
+          </div>
+          <div class="pw-side">
+            <div class="pw-tabs" role="group" aria-label="Choose a leak to follow">
+              <button type="button" class="pw-tab" data-go="1" aria-pressed="true"><span>1</span>Cap<i></i></button>
+              <button type="button" class="pw-tab" data-go="2" aria-pressed="false"><span>2</span>Stucco<i></i></button>
+              <button type="button" class="pw-tab" data-go="3" aria-pressed="false"><span>3</span>Flashing<i></i></button>
+              <button type="button" class="pw-tab" data-go="4" aria-pressed="false"><span>4</span>Canale<i></i></button>
+              <button type="button" class="pw-tab" data-go="5" aria-pressed="false"><span>?</span>Inside<i></i></button>
+              <button type="button" class="pw-tab" data-go="6" aria-pressed="false"><span>✓</span>Fixed<i></i></button>
+            </div>
+            <div class="pw-caps" aria-live="off">
+              <div class="pw-cap" data-cap="1"><h3>The cap cracks</h3><p>The top of the wall takes the most sun and rain. Once it cracks, water runs straight down inside.</p></div>
+              <div class="pw-cap" data-cap="2"><h3>The stucco cracks</h3><p>A crack on the roof side of the wall lets rain in behind the roofing. If this is your leak, we bring in a stucco contractor we trust.</p></div>
+              <div class="pw-cap" data-cap="3"><h3>The flashing lets go</h3><p>This is where the roof turns up the wall. When the edge pulls loose, water slips behind it and under the roof.</p></div>
+              <div class="pw-cap" data-cap="4"><h3>The canale clogs</h3><p>The canale is the spout that drains your roof. When it clogs or its seal fails, water backs up and goes into the wall.</p></div>
+              <div class="pw-cap" data-cap="5"><h3>You see a stain</h3><p>The stain is where the water ended up, not where it got in. That is why we trace it before we repair anything.</p></div>
+              <div class="pw-cap" data-cap="6"><h3>Fixed at the source</h3><p>Cap and stucco sealed, flashing tight, canale clear. The rain runs off the roof and out, the way it should.</p></div>
+            </div>
+            <button type="button" class="pw-replay" id="pwReplay" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v5h5M4.6 15a8 8 0 1 0 .9-8.3L4 10"/></svg> Watch it again</button>
+          </div>
         </div>
       </div>
     </section>
@@ -357,7 +517,7 @@
           </details>
           <details class="faq-item">
             <summary>Do you repair stucco?</summary>
-            <p>We handle the roofing side: flashing, caps, canales and the roof where it meets the wall. When stucco is the problem, we'll tell you and point you to someone we trust.</p>
+            <p>We handle the roofing side: flashing, caps, canales and the roof where it meets the wall. When stucco is the problem, we'll tell you and bring in a stucco contractor we trust.</p>
           </details>
           <details class="faq-item">
             <summary>Will you show me what's wrong?</summary>
@@ -442,6 +602,6 @@
     <a href="sms:+15052738880" class="call-bar-text">Text</a>
   </nav>
 
-  <script src="/script.js?v=16"></script>
+  <script src="/script.js?v=17"></script>
 </body>
 </html>
