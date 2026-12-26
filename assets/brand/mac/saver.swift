@@ -60,9 +60,12 @@ final class CLASSNAME: ScreenSaverView {
         super.startAnimation(); animationTimeInterval = 1; build()
         light.removeAllAnimations(); art.removeAllAnimations(); ground.removeAllAnimations()
         let c = CGPoint(x: W/2, y: H/2)
-        add(light, "position", NSValue(point: c), NSValue(point: CGPoint(x: c.x + period * cos(angle), y: c.y + period * sin(angle))), 48, back: false)
-        add(art, "transform.scale", 1.0, 1.06, 50, back: true)
-        add(ground, "opacity", 1.0, 0.7, 13, back: true)
+        add(light, "position", NSValue(point: c), NSValue(point: CGPoint(x: c.x + period * cos(angle), y: c.y + period * sin(angle))), 18, back: false)
+        // Signature carries the name near the edge, so it zooms less and does not drift
+        let still = Bundle(for: CLASSNAME.self).bundleIdentifier?.hasSuffix("Signature") ?? false
+        add(art, "transform.scale", 1.0, still ? 1.06 : 1.16, 20, back: true)
+        if !still { add(art, "position", NSValue(point: c), NSValue(point: CGPoint(x: c.x - 90, y: c.y + 50)), 20, back: true) }
+        add(ground, "opacity", 1.0, 0.65, 9, back: true)
     }
     override func stopAnimation() { rest(); super.stopAnimation() }
     @objc private func willStop() { rest() }
