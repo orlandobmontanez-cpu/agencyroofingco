@@ -202,6 +202,13 @@
     } catch (e) { return ''; }
   })();
 
+  // /book/?for=understanding: the quote consulting service, so Orlando can tell it from an inspection
+  if (/[?&]for=understanding(&|$)/.test(location.search)) {
+    document.querySelector('h1 span').textContent = 'quote consultation.';
+    document.querySelector('.photos').firstChild.data = 'Have your quotes handy? Text them to ';
+    $('notes').value = 'Agency of Understanding: please explain the roof quotes I already have.';
+  }
+
   // Keep Call / Text on screen once the buttons above the form scroll away
   var bar = $('callBar'), io = null;
   if ('IntersectionObserver' in window) {
