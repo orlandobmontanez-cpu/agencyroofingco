@@ -178,9 +178,9 @@
       if (!a) return;
       var h = a.getAttribute('href') || '';
       var ev = h.indexOf('tel:') === 0 ? 'phone_call_click' : h.indexOf('sms:') === 0 ? 'text_click' :
-               h.indexOf('mailto:') === 0 ? 'email_click' : h.indexOf('https://buy.stripe.com/') === 0 ? 'buy_click' : /(^|\/)book\/?$/.test(h.split(/[?#]/)[0]) ? 'book_click' : '';
+               h.indexOf('mailto:') === 0 ? 'email_click' : h.indexOf('/agency-of-understanding/schedule/') === 0 ? 'buy_click' : /(^|\/)book\/?$/.test(h.split(/[?#]/)[0]) ? 'book_click' : '';
       if (ev) gtag('event', ev, { link_text: (a.textContent || '').trim().slice(0, 60) });
-      if (ev === 'buy_click') { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 299, currency: 'USD' }); return; }
+      if (ev === 'buy_click') return;   // the schedule page reports the checkout itself
       if (ev && ev !== 'book_click' && window.fbq) fbq('track', 'Contact', { method: ev.replace('_click', '') });
     });
   </script>
@@ -274,7 +274,7 @@
         <p class="hero-sub">A new roof is a lot of money, and roof quotes are hard to compare. I'll walk your roof, read your quotes, and help you understand what each one truly offers, so you can choose with confidence. I'm here to help, not to sell.</p>
 
         <div class="hero-ctas">
-          <a href="https://buy.stripe.com/5kQ5kD6Yk4F43L63bEcbC07" class="btn btn-primary">Buy Now · $299</a>
+          <a href="/agency-of-understanding/schedule/" class="btn btn-primary">Buy Now · $299</a>
           <a href="tel:+15052738880" class="btn btn-secondary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Call Orlando
@@ -333,7 +333,7 @@
         </div>
 
         <ol class="process-list">
-          <li class="process-item"><div class="process-num">01</div><div class="process-body"><h3>Send Your Quotes</h3><p>Buy your consultation and I'll reach out within one business day to set the visit. Then text your quotes to <a class="text-link" href="sms:+15052738880">(505) 273-8880</a> or email them to <a class="text-link" href="mailto:orlando.montanez@agencyroofingco.com">orlando.montanez<wbr>@agencyroofingco.com</a>.</p></div></li>
+          <li class="process-item"><div class="process-num">01</div><div class="process-body"><h3>Pick Your Time</h3><p>Choose the day and time that work for you, then check out. After that, text your quotes to <a class="text-link" href="sms:+15052738880">(505) 273-8880</a> or email them to <a class="text-link" href="mailto:orlando.montanez@agencyroofingco.com">orlando.montanez<wbr>@agencyroofingco.com</a>.</p></div></li>
           <li class="process-item"><div class="process-num">02</div><div class="process-body"><h3>I Walk Your Roof</h3><p>I look at the roof myself and take photos, so I can compare each quote with what is really up there.</p></div></li>
           <li class="process-item"><div class="process-num">03</div><div class="process-body"><h3>We Go Through It</h3><p>I explain each quote and answer your questions, with no jargon and no rush.</p></div></li>
           <li class="process-item"><div class="process-num">04</div><div class="process-body"><h3>You Decide</h3><p>You keep a one-page written summary: what each quote covers, what's missing, and what to ask next.</p></div></li>
@@ -365,7 +365,7 @@
         </div>
 
         <div class="services-grid services-grid-2">
-          <a class="service-card service-link" href="https://buy.stripe.com/5kQ5kD6Yk4F43L63bEcbC07">
+          <a class="service-card service-link" href="/agency-of-understanding/schedule/">
             <div class="service-num">$299</div>
             <h3>Help Me Understand My Quotes</h3>
             <p>You already have quotes. I'll help you make sense of them, with nothing to sell you along the way.</p>
@@ -430,7 +430,7 @@
         </div>
 
         <div class="cta-row">
-          <a href="https://buy.stripe.com/5kQ5kD6Yk4F43L63bEcbC07" class="btn btn-primary">Buy Now · $299</a>
+          <a href="/agency-of-understanding/schedule/" class="btn btn-primary">Buy Now · $299</a>
           <a href="tel:+15052738880" class="btn btn-secondary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Call Orlando
