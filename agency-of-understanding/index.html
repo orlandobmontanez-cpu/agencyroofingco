@@ -31,6 +31,13 @@
 
   <link rel="stylesheet" href="/styles.css?v=21" />
 
+  <style>
+    /* The promise: upright brand type, not the italic used for customer reviews */
+    .quote-block .promise { font-family: var(--f-body); font-style: normal; font-weight: 400; font-size: clamp(17px, 1.9vw, 22px); line-height: 1.6; max-width: 40em; text-wrap: pretty; margin-bottom: 28px; }
+    .promise-lead { display: block; font-family: var(--f-display); font-size: clamp(34px, 5.4vw, 68px); line-height: 1.08; text-transform: uppercase; max-width: 17em; margin-bottom: 24px; text-wrap: balance; }
+    .promise-lead em { font-style: normal; color: var(--mid); }
+  </style>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -279,7 +286,10 @@
     <section class="section section-ink section-quote">
       <div class="section-inner">
         <figure class="quote-block">
-          <blockquote>Through Agency of Understanding, we are here to advise, never to sell. We'll help you understand your choices and give you the tools to decide with confidence. And because our advice should serve only you, Agency Roofing will never bid your roof or make a sales pitch along the way.</blockquote>
+          <blockquote class="promise">
+            <span class="promise-lead">Through Agency of Understanding, we are here to advise, <em>never to sell.</em></span>
+            We'll help you understand your choices and give you the tools to decide with confidence. And because our advice should serve only you, Agency Roofing will never bid your roof or make a sales pitch along the way.
+          </blockquote>
           <figcaption>Our promise to you</figcaption>
         </figure>
       </div>
