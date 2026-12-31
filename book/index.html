@@ -25,16 +25,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Inter:wght@400;500;600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
 <style>
-  :root { --stone:#EAE4DA; --ink:#1C1A18; --copper:#974930; --mid:#C97E78; --hl:#F0C8C2; --muted:#6B6560; --line:#D5CCBF; }
+  :root { --stone:#EAE4DA; --ink:#1C1A18; --copper:#7A4B40; --mid:#C98B80; --taupe:#84786B; --gold:linear-gradient(180deg, #EDC8BB 0%, #DDAA9A 52%, #CB8F7E 100%); --on-gold:#21130F; --hl:#F0C8C2; --muted:#6B6560; --line:#D5CCBF; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { -webkit-text-size-adjust:100%; }
   body { min-height:100dvh; background:var(--stone); color:var(--ink); font-family:Inter, system-ui, -apple-system, sans-serif; font-size:16px; line-height:1.45; }
   .topo { position:absolute; top:0; right:0; width:min(70vw,520px); height:auto; pointer-events:none; opacity:.9; }
   main { position:relative; max-width:560px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px)); }
   .brand { display:block; width:170px; height:auto; margin:4px auto 10px; }
-  .label { font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.18em; font-size:15px; white-space:nowrap; color:var(--copper); text-align:center; }
+  .label { font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.18em; font-size:15px; white-space:nowrap; color:var(--muted); text-align:center; }
   h1 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(40px, 11vw, 58px); line-height:1.0; text-align:center; margin:10px 0 12px; }
-  h1 span { color:var(--copper); }
+  h1 span { color:var(--taupe); }
   .lead { text-align:center; color:#3A3734; max-width:430px; margin:0 auto 22px; }
   .card { background:#F6F2EC; border:1px solid var(--line); border-radius:14px; padding:20px 18px; box-shadow:0 1px 0 rgba(28,26,24,.04), 0 12px 28px -18px rgba(28,26,24,.35); }
   .lbl { display:block; font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.14em; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px; }
@@ -48,8 +48,8 @@
   .bad input { border-color:#B4483A; }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; border:0; border-radius:10px; cursor:pointer; font-family:'Helvetica Neue', Helvetica, Arial, Arimo, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:17px; font-weight:700; text-decoration:none; }
-  .btn-main { background:var(--copper); color:var(--stone); box-shadow:5px 5px 0 var(--mid); margin-top:6px; }
-  .btn-main:active { transform:translate(2px,2px); box-shadow:3px 3px 0 var(--mid); }
+  .btn-main { background:var(--gold); color:var(--on-gold); box-shadow:0 12px 24px -10px rgba(33,19,15,.45), inset 0 1px 0 rgba(255,250,246,.75); margin-top:6px; }
+  .btn-main:active { transform:scale(.985); }
   .btn-main[disabled] { opacity:.6; cursor:wait; }
   .photos { margin: 10px 0 0; font-size: 14px; line-height: 1.6; } .photos a { color: inherit; text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 3px; overflow-wrap: anywhere; }
   .privacy { font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px; }
@@ -57,7 +57,7 @@
   .alt { margin:0 0 20px; text-align:center; }
   .alt .lbl { color:var(--muted); font-size:12px; margin:12px 0 0; }
   .alt .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .btn-ghost { background:var(--ink); color:var(--stone); font-size:15px; min-height:52px; }
+  .btn-ghost { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(28,26,24,.32); font-size:15px; min-height:52px; }
   .done { display:none; text-align:center; padding:12px 4px 4px; }
   .done .check { width:64px; height:64px; margin:0 auto 12px; border-radius:50%; background:var(--ink); color:var(--hl); display:flex; align-items:center; justify-content:center; font-size:32px; }
   .done h2 { font-family:Anton, Impact, sans-serif; font-weight:400; text-transform:uppercase; font-size:38px; line-height:1.05; margin-bottom:10px; }
@@ -66,10 +66,10 @@
   .foot { text-align:center; font-size:12px; color:var(--muted); margin-top:6px; letter-spacing:.04em; }
   .call-bar { display:none; }
   @media (max-width:880px) {
-    .call-bar.show { position:fixed; left:0; right:0; bottom:0; z-index:90; display:grid; grid-template-columns:2.2fr 1fr; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); background:var(--stone); border-top:1px solid var(--line); }
+    .call-bar.show { position:fixed; left:0; right:0; bottom:0; z-index:90; display:grid; grid-template-columns:2.2fr 1fr; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); background:rgba(23,20,18,.96); border-top:1px solid rgba(240,200,190,.16); }
     .call-bar a { display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:10px; color:var(--stone); font-weight:700; text-decoration:none; white-space:nowrap; }
-    .call-bar-call { background:var(--copper); }
-    .call-bar-text { background:var(--ink); }
+    .call-bar .call-bar-call { background:var(--stone); color:var(--ink); }
+    .call-bar .call-bar-text { background:rgba(240,200,190,.07); box-shadow:inset 0 0 0 1px rgba(240,200,190,.26); }
     main { padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)); }
   }
   @media (prefers-reduced-motion:no-preference) { .card { animation:rise .5s cubic-bezier(.22,1,.36,1) both; } @keyframes rise { from { opacity:0; transform:translateY(14px); } } }
@@ -104,7 +104,7 @@
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2229294637939399&amp;ev=PageView&amp;noscript=1"></noscript>
 </head>
 <body>
-<svg class="topo" viewBox="0 0 520 360" fill="none" stroke="#974930" stroke-opacity=".16" stroke-width="1.4" aria-hidden="true">
+<svg class="topo" viewBox="0 0 520 360" fill="none" stroke="#C98B80" stroke-opacity=".34" stroke-width="1.4" aria-hidden="true">
   <path d="M520 20 C430 10 380 70 300 60 S160 0 80 30"/><path d="M520 50 C440 42 392 100 310 92 S170 36 96 64"/>
   <path d="M520 82 C450 76 404 132 322 126 S182 72 116 100"/><path d="M520 116 C462 112 418 166 338 162 S200 112 140 136"/>
   <path d="M520 152 C474 150 432 200 356 198 S222 154 168 174"/><path d="M520 190 C488 190 448 232 378 232 S250 196 204 212"/>
