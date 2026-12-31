@@ -1536,6 +1536,6 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 @media (max-width: 880px) { .footer { border-bottom-color: var(--night); } }
 
 /* Call bar: quiet, so the gold button on the page stays the main one */
-.call-bar { background: rgba(23, 20, 18, 0.96) !important; border-top-color: var(--hair) !important; }
+.call-bar { background: var(--night) !important; border-top-color: var(--hair) !important; }
 .call-bar .call-bar-call { background: var(--stone); color: var(--ink); }
 .call-bar .call-bar-text { background: rgba(240, 200, 190, 0.07); color: var(--stone); box-shadow: inset 0 0 0 1px rgba(240, 200, 190, 0.26); }
