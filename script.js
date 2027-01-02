@@ -441,6 +441,8 @@
   var fold = window.innerHeight;
   var targets = '.section-title, .credentials-title, .owner-title, .section-lede, .service-list li, .service-card, ' +
     '.why-card, .owner-frame, .compare, .work-shots figure, .review, .process-item, .cred-item, .faq-item, .quote-block, .contact-form';
+  /* Homepage: only the headings come in, so the roof stays the main motion */
+  if (document.body.classList.contains('home')) targets = '.section-title, .credentials-title, .owner-title';
   Array.prototype.forEach.call(document.querySelectorAll(targets), function (el) {
     if (el.getBoundingClientRect().top < fold) return;
     var isTitle = /title/.test(el.className);

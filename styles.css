@@ -1539,3 +1539,58 @@ a.contact-direct-item:hover .cdi-value { color: var(--copper); }
 .call-bar { background: var(--night) !important; border-top-color: var(--hair) !important; }
 .call-bar .call-bar-call { background: var(--stone); color: var(--ink); }
 .call-bar .call-bar-text { background: rgba(240, 200, 190, 0.07); color: var(--stone); box-shadow: inset 0 0 0 1px rgba(240, 200, 190, 0.26); }
+
+
+/* ============================================================
+   HOMEPAGE POLISH (Jan 2027)
+   Only the homepage has body.home. Small text is 14, 16 or 18px,
+   labels share one style, and sections sit closer together.
+   ============================================================ */
+.home { --section-y: clamp(56px, 7.5vw, 104px); }
+
+/* Labels */
+.home .eyebrow-text { font-size: 14px; letter-spacing: 0; text-transform: none; }
+.home :is(.meta-label, .cred-label) { font-size: 14px; }
+
+/* Text sizes */
+.home :is(.service-row p, .why-card p, .owner-copy p, .process-body p, .credentials-body, .cred-value, .meta-value, .cdi-value, .roof-cap, .contact-book-text, .form-fallback, .footer-links a, .footer-tagline) { font-size: 16px; }
+.home :is(.hero-sub, .section-lede) { font-size: clamp(16px, 1.6vw, 18px); }
+.home .footer-fineprint { font-size: 14px; }
+
+/* Hero: the reviews link fits on a laptop screen */
+@media (min-width: 881px) {
+  .home .hero-split .hero-title { font-size: clamp(48px, min(6.4vw, 9.4vh), 96px); margin-bottom: 20px; }
+  .home .hero-eyebrow { margin-bottom: 16px; }
+  .home .hero-tagline { margin-bottom: 16px; }
+  .home .hero-sub { margin-bottom: 24px; }
+}
+
+/* Services: the dark hover reaches past the text, so the row itself never moves */
+.home .service-row { transition: color 0.3s var(--ease); }
+.home .service-row::before { inset: 0 -20px; }
+@media (hover: hover) { .home .service-row:hover { padding-left: 0; padding-right: 0; } }
+
+/* Why, owner, reviews */
+.home .why-card { padding-top: 24px; }
+.home .owner { margin-top: clamp(56px, 7vw, 96px); }
+.home .owner-photo { animation: none; }
+.home .section-reviews .section-eyebrow { color: var(--mid); }
+.home .review-lead blockquote { font-size: clamp(24px, 3.2vw, 40px); line-height: 1.28; }
+.home .reviews-link { margin-top: clamp(32px, 4vw, 56px); }
+
+@media (max-width: 760px) {
+  .home .credentials-grid { grid-template-columns: minmax(0, 1fr); }
+  .home .reviews-link { width: 100%; }
+  .home .process-item { padding: 16px 0 16px 20px; grid-template-columns: 52px 1fr; }
+}
+.home .credentials-body { margin-bottom: 0; }
+@media (min-width: 881px) { .home .nav-links a { white-space: nowrap; } }
+@media (min-width: 881px) and (max-width: 1060px) {
+  .home .nav-links { gap: 18px; }
+  .home .nav-links a { font-size: 12px; letter-spacing: 1px; }
+}
+@media (max-width: 760px) {
+  .home .reviews { gap: 24px; }
+  .home .footer-lockup + .footer-links { display: grid; grid-template-columns: 1fr 1fr; width: 100%; column-gap: clamp(24px, 4vw, 56px); }
+  .home .footer-lockup + .footer-links::before { grid-column: 1 / -1; }
+}
